@@ -264,6 +264,8 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .rmon{width:110px;margin:0 auto 12px;animation:hop 1s ease .3s}.rcard h3{font-size:26px}.rcard p{color:var(--soft);margin:10px 0 20px}
 .ract{display:grid;gap:10px}
 .notice b{font-weight:800}@media (max-width:700px){.nt-x{display:none}}
+.lock{background:#F7F0E8;color:var(--soft);cursor:default}
+.cprice{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:4px 0 12px;font-weight:700}.cprice s{color:var(--soft);font-weight:600}.cprice b{font:700 22px Fredoka,sans-serif;color:var(--choc)}.cprice span{background:var(--pink);color:#fff;font:800 12px Nunito,sans-serif;padding:3px 9px;border-radius:999px}.cprice:empty{display:none}
 .loc{display:inline-flex;align-items:center;gap:6px;font:800 13px Nunito,sans-serif;color:var(--choc);background:var(--tp);border-radius:999px;padding:6px 12px 6px 9px;margin:0 0 14px;letter-spacing:.2px}
 .loc svg{width:16px;height:16px;color:var(--pink)}
 /* leve mais, pague menos */
@@ -363,13 +365,14 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
  <div class="wrap">
   <div>
    <h2>Monte seu <em>Combo Monstrinho</em></h2>
-   <p class="lead">Escolha 4 ou 6 fatias de brownie, misture os sabores do seu jeito e deixe um recadinho. O preço vai se ajustando conforme você monta.</p>
+   <p class="lead">Escolha 4 ou 6 fatias de brownie, misture os sabores do seu jeito e deixe um recadinho. O preço vai se ajustando conforme você monta, e <b>todo combo já sai com 10% OFF</b>.</p>
    <div class="bx">
     <h3>Tamanho</h3>
     <div class="sizes" id="sizes"></div>
     <h3>Sabores <span id="left"></span></h3>
     <div class="flav" id="flav"></div>
     <label>Recadinho no cartão (opcional)<input id="boxNote" maxlength="80" placeholder="Feliz aniversário, Ju!"></label>
+    <div class="cprice" id="cPrice"></div>
     <button class="btn pink" id="addBox" disabled>Escolha os sabores</button>
    </div>
   </div>
@@ -462,8 +465,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
      <span class="lbl">Endereço de entrega <small>· Itapema/SC</small></span>
      <label>Bairro<select id="fBairro"><option value="">Escolha o seu bairro</option></select></label>
      <p class="hint">Não achou o seu bairro? <a id="bairroWa" href="#" target="_blank" rel="noopener">Chama a gente no WhatsApp</a></p>
-     <label>CEP<input id="fCep" inputmode="numeric" autocomplete="postal-code" placeholder="88220-000" maxlength="9"></label>
-     <p class="hint" id="cepHint"></p>
+     <label>CEP<input id="fCep" value="88220-000" readonly tabindex="-1" class="lock"></label>
      <label>Rua<input id="fRua" autocomplete="address-line1" placeholder="Nome da rua ou avenida"></label>
      <div class="two n2">
       <label>Número<input id="fNum" inputmode="numeric" placeholder="123"></label>
@@ -570,6 +572,9 @@ drawMenu();
 // Combo Monstrinho (fatias de brownie, 4 ou 6)
 let COMBO = {tamanhos:[4,6], sabores:['f1','f2','f3','f4'], desconto:0};
 const comboPrice = arr => Math.round(arr.reduce((t,id) => t + find(id).price, 0) * (100 - COMBO.desconto)) / 100;
+let LM = {minUnidades:2, pct:10}; // leve mais, pague menos (o servidor manda o valor oficial)
+const offCombo = n => LM.pct > 0 && n >= LM.minUnidades ? LM.pct : 0; // combo já tem várias fatias: ganha o desconto sozinho
+const cd = (p, pct = pctAt()) => Math.round(p * (100 - pct)) / 100;
 let size = 4, slots = Array(4).fill(null);
 const filled = () => slots.filter(Boolean).length;
 const cnt = id => slots.filter(x => x === id).length;
@@ -588,7 +593,7 @@ const drawArt = (anim) => {
 };
 const drawFlav = () => {
  $('sizes').innerHTML = COMBO.tamanhos.map(n => `<button class="opt" data-size="${n}" aria-pressed="${n===size}"><b>${n} fatias</b><span>mistura à vontade</span></button>`).join('');
- $('flav').innerHTML = COMBO.sabores.map(id => { const p = find(id); return `<div class="fl" id="fl-${p.id}"><img src="img/${p.img}-p.webp" alt=""><b>${p.name}<small>${p.sub} · ${brl(p.price)}</small></b>
+ $('flav').innerHTML = COMBO.sabores.map(id => { const p = find(id); return `<div class="fl" id="fl-${p.id}"><img src="img/${p.img}-p.webp" alt=""><b>${p.name}<small>${p.sub} · ${offCombo(size) ? `<s>${brl(p.price)}</s> ${brl(cd(p.price, offCombo(size)))}` : brl(p.price)}</small></b>
   <div class="qty"><div><button data-bdec="${p.id}" aria-label="Menos ${p.name}">−</button><output>0</output><button data-binc="${p.id}" aria-label="Mais ${p.name}">+</button></div></div></div>`; }).join('');
  updBox();
 };
@@ -599,7 +604,9 @@ const updBox = (changed) => {
   row.classList.toggle('on', n>0); o.textContent = n; row.querySelector('[data-binc]').disabled = !left;
   if (id === changed) replay(o,'bump'); });
  $('addBox').disabled = !!left;
- $('addBox').textContent = left ? `Escolha mais ${left} ${left>1?'fatias':'fatia'}` : `Adicionar à sacola · ${brl(comboPrice(slots))}`;
+ const pc = offCombo(size), cheio = slots.filter(Boolean).reduce((a,id) => a + find(id).price, 0);
+ $('addBox').textContent = left ? `Escolha mais ${left} ${left>1?'fatias':'fatia'}` : `Adicionar à sacola · ${brl(cd(comboPrice(slots), pc))}`;
+ $('cPrice').innerHTML = !filled() ? '' : pc ? `<s>${brl(cheio)}</s><b>${brl(cd(cheio, pc))}</b><span>${pc}% OFF</span>` : `<b>${brl(cheio)}</b>`;
 };
 const boxAdd = id => {
  const i = slots.indexOf(null); if (i < 0) return;
@@ -636,10 +643,8 @@ pixelInit('1503341474981076'); // Pixel da Mandrágora (o do Cloudflare, se exis
 const save = () => { try { localStorage.setItem('mdg-cart3', JSON.stringify(cart)); } catch(e) {} };
 const sum = () => Object.values(cart).reduce((s,l) => s + l.price*l.qty, 0);
 // Leve mais, pague menos (valores oficiais vêm do servidor em c.leveMais)
-let LM = {minUnidades:2, pct:10};
-const unid = () => Object.values(cart).reduce((a,l) => a + l.qty, 0);
+const unid = () => Object.values(cart).reduce((a,l) => a + l.qty * (l.combo ? l.combo.n : 1), 0);
 const pctAt = (u = unid()) => LM.pct > 0 && u >= LM.minUnidades ? LM.pct : 0;
-const cd = (p, pct = pctAt()) => Math.round(p * (100 - pct)) / 100;
 const sumD = () => Object.values(cart).reduce((s,l) => s + cd(l.price)*l.qty, 0);
 const economia = () => Math.round((sum() - sumD()) * 100) / 100;
 const mode = () => document.querySelector('input[name=mode]:checked').value;
@@ -648,7 +653,7 @@ let ENT = {cidade:'Itapema', uf:'SC', gratisAcima:100, bairros:{'Morretes':5,'Ja
 const taxaBairro = () => ENT.bairros?.[$('fBairro').value];
 const taxaMin = () => Math.min(...Object.values(ENT.bairros || {0:0}));
 function drawBairros(){ const sel = $('fBairro'), v = sel.value;
- sel.innerHTML = '<option value="">Escolha o seu bairro</option>' + Object.entries(ENT.bairros||{}).sort((a,b)=>a[0].localeCompare(b[0],'pt')).map(([n,t]) => `<option value="${n}">${n} · ${brl(t)}</option>`).join('');
+ sel.innerHTML = '<option value="">Escolha o seu bairro</option>' + Object.entries(ENT.bairros||{}).sort((a,b)=>a[0].localeCompare(b[0],'pt')).map(([n,t]) => `<option value="${n}">${n}</option>`).join('');
  if (v && ENT.bairros[v] !== undefined) sel.value = v; }
 let HOR = {1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,12]};
 let RETIRADA = 'Rua 406B, 665 · Morretes · Itapema/SC';
@@ -690,25 +695,15 @@ function message(){
 // CEP: máscara + busca do endereço (ViaCEP) + confere se é na cidade de entrega
 let cepFora = false, cepUlt = '';
 const semAcento = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-$('fCep').addEventListener('input', async () => {
- const el = $('fCep'), d = el.value.replace(/\D/g,'').slice(0,8);
- el.value = d.length > 5 ? d.slice(0,5)+'-'+d.slice(5) : d;
- if (d.length < 8) { cepFora = false; cepUlt = ''; $('cepHint').textContent = ''; return; }
- if (d === cepUlt) return; cepUlt = d;
- $('cepHint').textContent = 'Buscando endereço…';
- try {
-  const j = await (await fetch(`https://viacep.com.br/ws/${d}/json/`)).json();
-  if (d !== cepUlt) return;
-  if (j.erro) { cepFora = false; $('cepHint').textContent = 'Não achamos esse CEP. Confira o número.'; return; }
-  cepFora = semAcento(j.localidade) !== semAcento(ENT.cidade);
-  if (cepFora) { $('cepHint').textContent = `Esse CEP é de ${j.localidade}/${j.uf}. Por enquanto entregamos só em ${ENT.cidade}/${ENT.uf}.`; summary(); return; }
-  if (j.logradouro && !$('fRua').value.trim()) $('fRua').value = j.logradouro;
-  if (j.bairro && !$('fBairro').value) { const b = Object.keys(ENT.bairros||{}).find(n => semAcento(n) === semAcento(j.bairro)); if (b) $('fBairro').value = b; }
-  $('cepHint').textContent = `${ENT.cidade}/${ENT.uf} ✓`;
-  (j.logradouro ? $('fNum') : $('fRua')).focus();
- } catch { $('cepHint').textContent = ''; }
- summary();
-});
+// WhatsApp: (47) 91234-5678 enquanto digita
+const fmtTel = v => { let d = String(v).replace(/\D/g,''); if (d.length > 11 && d.startsWith('55')) d = d.slice(2); d = d.slice(0,11);
+ if (!d) return ''; if (d.length <= 2) return '(' + d; const r = d.slice(2);
+ return `(${d.slice(0,2)}) ` + (r.length <= 4 ? r : r.length <= 8 ? r.slice(0,4) + '-' + r.slice(4) : r.slice(0,5) + '-' + r.slice(5)); };
+$('fPhone').addEventListener('input', e => { const el = e.target; let d = el.value.replace(/\D/g,'');
+ if (e.inputType === 'deleteContentBackward' && d.length === (el._ult||'').replace(/\D/g,'').length) d = d.slice(0,-1); // apagou só o ( ) ou -
+ el.value = fmtTel(d); el._ult = el.value; });
+$('fPhone').addEventListener('focus', e => { if (!e.target.value) e.target.value = '('; });
+$('fPhone').addEventListener('blur', e => { if (e.target.value === '(') e.target.value = ''; });
 function problem(){
  if (!Object.keys(cart).length) return 'Adicione pelo menos um doce.';
  if (!$('fName').value.trim()) return 'Falta o seu nome.';
@@ -737,6 +732,7 @@ function render(){
  $('keep').style.display = keys.length ? '' : 'none';
  drawPromo();
  summary();
+ if (window.TRK_OK) trkEnviar();
 }
 let promoAntes = null;
 function drawPromo(){
@@ -776,10 +772,10 @@ function summary(){
  $('sub').textContent = brl(sum());
  const gratis = ENT.gratisAcima && sum() >= ENT.gratisAcima;
  $('feeLbl').textContent = $('fBairro').value ? `Entrega · ${$('fBairro').value}` : 'Entrega';
- $('fee').textContent = !sum() ? '—' : gratis ? 'Grátis' : taxaBairro() !== undefined ? brl(fee()) : `a partir de ${brl(taxaMin())}`;
+ $('fee').textContent = !sum() ? '—' : gratis ? 'Grátis' : taxaBairro() !== undefined ? brl(fee()) : 'a calcular';
  $('total').textContent = brl(sumD()+fee());
  $('descLine').hidden = !economia(); $('descLbl').textContent = `Desconto leve mais (${LM.pct}%)`; $('desc').textContent = '−' + brl(economia());
- $('mini').textContent = !sum() ? '' : `Doces ${brl(sum())}` + (economia() ? ` −${LM.pct}%` : '') + (ent ? ` + entrega ${$('fee').textContent.replace('a partir de ','desde ')}` : ' · retirada grátis');
+ $('mini').textContent = !sum() ? '' : `Doces ${brl(sum())}` + (economia() ? ` −${LM.pct}%` : '') + (ent ? (taxaBairro() !== undefined ? ` + entrega ${$('fee').textContent}` : '') : ' · retirada grátis');
  $('freeHint').textContent = ent && sum() > 0 && sum() < ENT.gratisAcima ? `Faltam ${brl(ENT.gratisAcima - sum())} para o frete grátis` : '';
  $('addrWrap').style.display = $('feeLine').style.display = ent ? '' : 'none';
  $('pickWrap').style.display = ent ? 'none' : '';
@@ -812,12 +808,13 @@ async function pay(){
   const r = await fetch(API + 'checkout', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)});
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.url) throw new Error(j.error || 'Não conseguimos abrir o pagamento agora.');
+  trk.pedido = j.pedido; trkMarca(6); trkEnviar(true);
   try { localStorage.setItem('mdg-last', j.pedido); localStorage.setItem('mdg-last-px', JSON.stringify({pedido:j.pedido, value:(j.total ?? pxValor()), contents:pxItens()})); } catch(e) {}
   px('track','AddPaymentInfo',{value:(j.total ?? pxValor()),currency:'BRL'});
   location.href = j.url;
  } catch(err) {
   const msg = err instanceof TypeError ? 'Não conseguimos abrir o pagamento agora (verifique sua internet).' : err.message;
-  $('err').textContent = `${msg} Se preferir, finalize pelo WhatsApp.`;
+  $('err').textContent = `${msg} Se preferir, finalize pelo WhatsApp.`; erroVisto = 'Erro ao abrir o pagamento: ' + msg; trkEnviar(true);
   btn.classList.remove('loading'); btn.textContent = 'Pagar com Pix ou cartão';
  }
 }
@@ -844,10 +841,11 @@ $('addBox').onclick = () => {
  const recado = $('boxNote').value.trim();
  const detail = [...new Set(slots)].filter(Boolean).map(id => `${cnt(id)} ${find(id).name}`).join(', ') + (recado ? ` · recado: "${recado}"` : '');
  cart['combo'+Date.now()] = {name:`Combo Monstrinho (${size} fatias)`, price:comboPrice(slots), qty:1, detail, combo:{n:size, sabores:slots.slice(), recado}};
- px('track','AddToCart',{content_ids:['combo'+size],content_name:`Combo Monstrinho (${size} fatias)`,content_type:'product',value:comboPrice(slots),currency:'BRL'});
+ px('track','AddToCart',{content_ids:['combo'+size],content_name:`Combo Monstrinho (${size} fatias)`,content_type:'product',value:cd(comboPrice(slots), offCombo(size)),currency:'BRL'});
  slots = Array(size).fill(null); $('boxNote').value = ''; drawArt(); drawFlav(); flash(Object.keys(cart).pop());
 };
-$('send').addEventListener('click', e => { const bad = problem(); if (bad) { e.preventDefault(); touched = true; summary(); focusFor(bad); return; } px('track','InitiateCheckout',{contents:pxItens(),content_type:'product',num_items:Object.values(cart).reduce((a,l)=>a+l.qty,0),value:pxValor(),currency:'BRL'}); if (!PAY) px('track','Contact'); if (PAY) { e.preventDefault(); pay(); } });
+$('send').addEventListener('click', e => { const bad = problem(); if (bad) { e.preventDefault(); touched = true; summary(); focusFor(bad); erroVisto = bad; trkEnviar(true); return; }
+ erroVisto = ''; trkMarca(5); trkEnviar(true); px('track','InitiateCheckout',{contents:pxItens(),content_type:'product',num_items:Object.values(cart).reduce((a,l)=>a+l.qty,0),value:pxValor(),currency:'BRL'}); if (!PAY) px('track','Contact'); if (PAY) { e.preventDefault(); pay(); } });
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 let calMonth = '';
 const pad = n => String(n).padStart(2,'0');
@@ -882,6 +880,47 @@ $('openCart').onclick = () => openD(true);
 $('closeCart').onclick = () => openD(false);
 $('veil').onclick = () => openD(false);
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('cal').hidden) { calOpen(false); $('dateBtn').focus(); } else openD(false); });
+// ---------- Carrinho abandonado: guarda até onde a pessoa chegou (aparece no /painel) ----------
+const ETAPAS = ['sacola','contato','whatsapp','entrega','endereco','pagar','pagamento'];
+const trk = (() => { let st = {}; try { st = JSON.parse(localStorage.getItem('mdg-trk')) || {}; } catch(e) {}
+ if (!st.sid) st = {sid: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24), etapa: -1};
+ return st; })();
+let trkUlt = '', trkTimer = 0, ultimoCampo = '', erroVisto = '';
+const trkSalvar = () => { try { localStorage.setItem('mdg-trk', JSON.stringify(trk)); } catch(e) {} };
+const trkNovo = () => { trk.sid = Date.now().toString(36) + Math.random().toString(36).slice(2,10); trk.etapa = -1; delete trk.pedido; trkUlt = ''; trkSalvar(); };
+function etapaAgora(){
+ if (!unid()) return -1;
+ const ph = $('fPhone').value.replace(/\D/g,''), a = addr(), ent = mode()==='Entrega';
+ let e = 0;
+ if ($('fName').value.trim() || ph.length > 1) e = 1;
+ if (ph.length >= 10) e = 2;
+ if (e >= 2 && (ent ? a.bairro : true)) e = 3;
+ if (e >= 3 && (ent ? a.rua && a.numero : true)) e = 4;
+ return e;
+}
+function trkMarca(e){ if (e > trk.etapa) { trk.etapa = e; trkSalvar(); } }
+function trkEnviar(agora){
+ clearTimeout(trkTimer);
+ const vai = () => {
+  trkMarca(etapaAgora());
+  if (trk.etapa < 0) return;
+  const lab = el => (el?.closest('label')?.firstChild?.textContent || '').trim();
+  const dados = {sid: trk.sid, etapa: ETAPAS[trk.etapa], campo: ultimoCampo, erro: erroVisto, pedido: trk.pedido || '',
+   itens: Object.values(cart).map(l => ({n: l.name, q: l.qty, p: cd(l.price)})), total: Math.round((sumD() + fee())*100)/100,
+   nome: $('fName').value.trim(), whatsapp: $('fPhone').value.replace(/\D/g,''), email: $('fEmail').value.trim(),
+   recebimento: mode(), bairro: mode()==='Entrega' ? $('fBairro').value : '', frete: mode()==='Entrega' && taxaBairro() !== undefined ? fee() : null,
+   data: $('fDate').value || TODAY};
+  const corpo = JSON.stringify(dados);
+  if (corpo === trkUlt) return; trkUlt = corpo;
+  try { fetch(API + 'carrinho', {method:'POST', headers:{'content-type':'text/plain'}, body: corpo, keepalive: true}).catch(() => {}); } catch(e) {}
+ };
+ if (agora) vai(); else trkTimer = setTimeout(vai, 2500);
+}
+$('orderForm').addEventListener('focusin', e => { const el = e.target.closest('input,select,textarea'); if (el) ultimoCampo = (el.closest('label')?.childNodes[0]?.textContent || el.id).trim(); });
+$('orderForm').addEventListener('change', () => trkEnviar());
+window.TRK_OK = true;
+addEventListener('pagehide', () => trkEnviar(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) trkEnviar(true); });
 $('orderForm').addEventListener('input', summary);
 $('orderForm').addEventListener('change', summary);
 $('orderForm').addEventListener('submit', e => e.preventDefault());
@@ -920,7 +959,7 @@ fetch(API + 'config', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then
   const t = T[k];
   if (k === 'pago') { try { const c = JSON.parse(localStorage.getItem('mdg-last-px') || 'null'); const feitos = JSON.parse(localStorage.getItem('mdg-px-ok') || '[]');
    if (c && !feitos.includes(c.pedido)) { px('track','Purchase',{value:+c.value,currency:'BRL',contents:c.contents,content_type:'product'},{eventID:'pedido-'+c.pedido}); localStorage.setItem('mdg-px-ok', JSON.stringify(feitos.concat(c.pedido).slice(-20))); } } catch(e) {} }
-  if (k === 'pago' || k === 'pendente') { cart = {}; save(); render(); }
+  if (k === 'pago' || k === 'pendente') { cart = {}; save(); trkNovo(); render(); }
   $('resTitle').textContent = t[0]; $('resText').textContent = t[1]; $('resOk').textContent = t[2];
   $('resOk').disabled = k === 'confirmando';
   $('resMon').innerHTML = k==='falhou' ? mon(C.cream,C.choc,'#FFF4E0') : mon(C.pink,C.choc,C.cream);

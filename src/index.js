@@ -1,6 +1,7 @@
 // API da Mandrágora (Cloudflare Worker). O site fica no GitHub Pages e chama estas rotas:
 //   GET  /api/config    preços, regiões e se o pagamento está ligado
 //   POST /api/checkout  cria o pagamento no Mercado Pago
+//   POST /api/carrinho  rascunho da sacola (carrinhos abandonados no painel)
 //   POST /api/confirmar           confirma pagamento InfinitePay na volta do cliente
 //   POST /api/webhook-infinitepay aviso da InfinitePay
 //   /painel            painel de pedidos (protegido por senha)
@@ -11,6 +12,7 @@ import { onRequestPost as webhook } from '../functions/api/webhook.js';
 import { rotaPainel } from '../lib/painel.js';
 import { onRequestPost as confirmar } from '../functions/api/confirmar.js';
 import { onRequestPost as webhookIP } from '../functions/api/webhook-infinitepay.js';
+import { onRequestPost as carrinho } from '../functions/api/carrinho.js';
 
 // Sites que podem usar esta API (o SITE_URL entra automaticamente, com e sem www)
 function origensPermitidas(env) {
@@ -63,6 +65,10 @@ export default {
     if (pathname === '/api/confirmar' && request.method === 'POST') {
       if (origemPedido && !origem) return new Response('Origem não permitida', { status: 403 });
       return comCors(await confirmar(c), origem);
+    }
+    if (pathname === '/api/carrinho' && request.method === 'POST') {
+      if (origemPedido && !origem) return new Response('Origem não permitida', { status: 403 });
+      return comCors(await carrinho(c), origem);
     }
     if (pathname === '/api/webhook-infinitepay' && request.method === 'POST') return webhookIP(c);
     if (pathname === '/api/webhook' && request.method === 'POST') return webhook(c);

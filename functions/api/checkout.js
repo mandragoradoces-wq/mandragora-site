@@ -69,14 +69,14 @@ export async function onRequestPost({ request, env }) {
     sabores.forEach(s => (conta[s] = (conta[s] || 0) + 1));
     const desc = Object.entries(conta).map(([s, q]) => `${q} ${PRODUTOS[s].nome}`).join(', ');
     const recado = texto(cx.recado, 80);
-    items.push({ id: `combo-${n}`, title: `Combo Monstrinho (${n} fatias)`, description: desc, img: PRODUTOS[sabores[0]].img, quantity: qtd, unit_price: precoCombo(sabores) });
+    items.push({ id: `combo-${n}`, title: `Combo Monstrinho (${n} fatias)`, description: desc, img: PRODUTOS[sabores[0]].img, quantity: qtd, unit_price: precoCombo(sabores), fatias: n });
     linhas.push(`${qtd}x Combo Monstrinho (${n} fatias): ${desc}${recado ? ` · recado: "${recado}"` : ''}`);
   }
   if (!items.length) return erro('Sua sacola está vazia.');
 
   const subtotal = items.reduce((s, i) => s + i.unit_price * i.quantity, 0); // antes do desconto (vale pro frete grátis)
   // Leve mais, pague menos: X+ doces na sacola = Y% em cada doce
-  const unidades = items.reduce((s, i) => s + i.quantity, 0);
+  const unidades = items.reduce((s, i) => s + i.quantity * (i.fatias || 1), 0); // combo conta cada fatia
   if (LEVE_MAIS.pct > 0 && unidades >= LEVE_MAIS.minUnidades) {
     const economia = items.reduce((s, i) => s + (i.unit_price - comDesconto(i.unit_price, LEVE_MAIS.pct)) * i.quantity, 0);
     items.forEach(i => { i.unit_price = comDesconto(i.unit_price, LEVE_MAIS.pct); i.title = `${i.title} (-${LEVE_MAIS.pct}%)`; });
