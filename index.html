@@ -378,6 +378,31 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .hero .copy{scroll-margin-top:90px}
 .hero .htags .loc{font-size:13px;margin:0}
 @media(max-width:760px){.hero{padding-top:20px}.hero .wrap{gap:4px}.hero .copy>p:not(.loc){display:none}.hero h1{margin-bottom:16px}.hero .tier small{display:none}.hero .tiers{margin-bottom:12px}.hero .cta .btn.pink{display:none}.hero .cta{margin-bottom:14px}}
+/* acordeão de sabores (celular e computador) */
+.hero .pcard .sab{display:none}
+.acc{display:block;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.acc.open{border-color:var(--pink)}
+.acc-h{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;background:transparent;min-height:40px;padding:0 12px;font:700 13px Nunito,sans-serif;color:var(--soft);cursor:pointer;text-align:left}
+.acc-h:hover{background:#FFF8FA}
+.acc-h b{color:var(--pink)}.acc-h svg{width:16px;flex:none;color:var(--pink);transition:transform .25s}
+.acc.open .acc-h svg{transform:rotate(180deg)}
+.acc-l{display:none;border-top:1px solid var(--line)}
+.acc.open .acc-l{display:block;animation:rise .25s ease}
+.acc-l button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;border-bottom:1px solid var(--line);background:#fff;padding:9px 12px;font:800 13px Nunito,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.acc-l button:hover{background:#FFF8FA}
+.acc-l button:last-child{border-bottom:0}
+.acc-l button span,.acc-h span{flex:1;min-width:0}.acc-l button em{flex:none}
+.hero .prods{align-items:start}
+@media(min-width:761px){.hero .acc-l button small{display:none}}
+.acc-l button small{display:block;font-weight:600;font-size:11px;color:var(--soft)}
+.acc-l button em{font-style:normal;font-weight:800;color:var(--soft);font-size:12px;white-space:nowrap}
+.acc-l button[aria-pressed=true]{background:var(--tp);color:var(--pink)}
+.acc-l button[aria-pressed=true] em{color:var(--pink)}
+@media(max-width:760px){
+ .card .addc{white-space:normal;line-height:1.15;font-size:12.5px;padding:6px 8px;min-height:44px}.card .addc svg{display:none}
+ .card .row{flex-direction:column;align-items:flex-start;gap:0}.card .nudge{text-align:left;font-size:11px}
+}
+.card .addc{margin-top:6px;min-height:42px;font-size:14px}
 /* ---------- promoção leve mais ---------- */
 .leve{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;background:linear-gradient(135deg,#FFE3EE,#FFF1D6);border-radius:32px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden}
 .leve::before,.leve::after{content:"";position:absolute;border-radius:50%;background:#fff6;pointer-events:none}.leve::before{width:260px;height:260px;right:-80px;top:-90px}.leve::after{width:160px;height:160px;left:-50px;bottom:-60px}
@@ -451,9 +476,17 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
    <h1>Quanto mais monstrinhos, <em>mais mágica.</em></h1>
    <p>Brownies, sobremesas no pote e docinhos feitos à mão. Neste Natal, <b>leve 2 doces e ganhe 10% OFF</b>, ou <b>leve 3 ou mais e ganhe 15% OFF</b> em tudo, até no combo.</p>
    <div class="tiers" id="tiers"></div>
-   <div class="cta"><a class="btn pink arrow" href="#cardapio">Escolher meus doces</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
+   <div class="cta"><a class="btn pink arrow" href="#pedir">Escolher meus doces</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
   </div>
-  <div class="hprods" id="cardapio"><div class="prods" id="prods"></div></div>
+  <div class="hprods" id="pedir"><div class="prods" id="prods"></div></div>
+ </div>
+</section>
+
+<section class="band" id="cardapio">
+ <div class="wrap">
+  <div class="sec-head"><h2>Cardápio <em>completo</em></h2><p>Produção em pequenos lotes. Pedindo antes, seu sabor está garantido.</p></div>
+  <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
+  <div class="grid" id="grid"></div>
  </div>
 </section>
 
@@ -610,7 +643,7 @@ const mon = (body,face,tooth) => `<svg viewBox="0 0 715.64 710.14"><use href="#m
 const face = (x,y,c,s=1,t='#4a2016') => `<g transform="translate(${x} ${y}) scale(${(0.0837*s).toFixed(4)}) translate(-359 -462)"><use href="#mFace" fill="${c}"/><use href="#mTooth" fill="${t}"/></g>`;
 const monAt = (x,y,w,b,f,t) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 715.64 710.14"><use href="#mBody" fill="${b}"/><use href="#mFace" fill="${f}"/><use href="#mTooth" fill="${t}"/></svg>`;
 const sticker = (x,y,w) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 715.64 710.14"><use href="#mBody" fill="${C.pink}"/><use href="#mFace" fill="${C.choc}"/><use href="#mTooth" fill="${C.cream}"/></svg>`;
-const pic = (p, small) => `<img src="img/${p.img}${small ? '-p' : ''}.webp" alt="${p.name}: ${p.sub}" loading="lazy" decoding="async">`;
+const pic = (p, small) => `<img src="img/${p.img}${small ? '-q' : ''}.webp" alt="${p.name}: ${p.sub}" loading="lazy" decoding="async">`;
 const CATS = ['Fatias de brownie','Brownies de pote','Brigadeiros','Sobremesas no pote'];
 const P = [
  {id:'f1',cat:'Fatias de brownie',name:'O Original',sub:'Fatia de brownie tradicional',d:'Brownie de chocolate meio amargo, com casquinha delicada e miolo úmido. Finalizado com o medalhão de chocolate da Mandrágora.',price:13.9,img:'original'},
@@ -634,7 +667,7 @@ document.querySelectorAll('.m-choc').forEach(e => e.innerHTML = mon(C.choc,C.cre
 const sp = (x,y,s) => `<svg class="spk" style="left:${x}%;top:${y}%;width:${s}px" viewBox="-10 -10 20 20"><use href="#spk"/></svg>`;
 const HAT = `<svg class="hat" viewBox="0 0 200 170" aria-hidden="true"><path d="M24 132C34 78 72 26 132 18c34-4 58 18 54 52-10-10-22-15-34-11-22 8-6 44 14 73z" fill="#E3263F"/><path d="M132 18c34-4 58 18 54 52-10-10-22-15-34-11-8-26-28-36-20-41z" fill="#B81C33" opacity=".55"/><circle cx="184" cy="76" r="17" fill="#fff"/><circle cx="179" cy="71" r="6" fill="#F2ECE8"/><rect x="10" y="120" width="180" height="38" rx="19" fill="#fff"/><path d="M22 140c20 6 40-6 60 0s40 6 60 0 30-4 40 0" stroke="#F2ECE8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
 const SNOW = () => `<div class="snow" aria-hidden="true">${Array.from({length:26}, (_,i) => `<i style="left:${Math.random()*100}%;--s:${4+Math.random()*7}px;--c:${['#FFB3CF','#FFE5AF','#fff','#FFC6DA'][i%4]};--t:${9+Math.random()*10}s;--dl:-${Math.random()*18}s;--dx:${Math.random()*80-40}px"></i>`).join('')}</div>`;
-document.querySelector('.logo').insertAdjacentHTML('afterbegin', HAT);
+document.querySelectorAll('.logo').forEach(l => l.insertAdjacentHTML('afterbegin', HAT));
 document.querySelector('.hero').insertAdjacentHTML('afterbegin', SNOW());
 $('storyArt').innerHTML = `<svg viewBox="0 0 400 330" style="inset:0;width:100%;height:100%">
  ${monAt(36,70,190,C.cream,C.choc,'#FFF4E0')}
@@ -660,12 +693,16 @@ const GRUPOS = [
 ];
 const selG = Object.fromEntries(GRUPOS.map(g => [g.id, g.itens[0]]));
 const grupoDe = id => GRUPOS.find(g => g.itens.includes(id));
-const sabores = g => g.itens.length > 1 ? `<div class="sab" role="group" aria-label="Sabor">${g.itens.map(id => { const p = find(id); return `<button type="button" class="sb" data-sabor="${g.id}:${id}" aria-pressed="${selG[g.id]===id}">${p.name}</button>`; }).join('')}</div>` : '';
+let accOpen = '';
+const acordeao = g => { if (g.itens.length < 2) return ''; const p = find(selG[g.id]), aberto = accOpen === g.id;
+ return `<div class="acc${aberto ? ' open' : ''}"><button type="button" class="acc-h" data-acc="${g.id}" aria-expanded="${aberto}"><span>Sabor: <b>${p.name}</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+ <div class="acc-l">${g.itens.map(id => { const q = find(id); return `<button type="button" data-sabor="${g.id}:${id}" aria-pressed="${q.id===p.id}"><span>${q.name}<small>${q.sub}</small></span><em>${brl(q.price)}</em></button>`; }).join('')}</div></div>`; };
+const sabores = g => acordeao(g) + (g.itens.length > 1 ? `<div class="sab" role="group" aria-label="Sabor">${g.itens.map(id => { const p = find(id); return `<button type="button" class="sb" data-sabor="${g.id}:${id}" aria-pressed="${selG[g.id]===id}">${p.name}</button>`; }).join('')}</div>` : '');
 const nudge = p => maxPct() ? `<small class="nudge">Levando 3+: <b>${brl(cd(p.price, maxPct()))}</b> cada</small>` : '';
 const btnAdd = p => `<button class="btn pink addc" data-add="${p.id}" aria-label="Adicionar ${p.name} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Adicionar ao carrinho</button>`;
 function drawProds(){
  $('prods').innerHTML = GRUPOS.map(g => { const p = find(selG[g.id]); return `<article class="pcard" data-g="${g.id}">
-  <div class="img">${pic(p)}${g.tag ? `<span class="tag">${g.tag}</span>` : ''}</div>
+  <div class="img">${pic(p, true)}${g.tag ? `<span class="tag">${g.tag}</span>` : ''}</div>
   <div class="pb"><h3>${g.nome}</h3>
    ${g.itens.length > 1 ? `<p class="cnt">${g.itens.length} sabores · escolha o seu</p>` : `<p class="cnt">${p.sub}</p>`}
    ${sabores(g)}
@@ -683,6 +720,14 @@ function drawTiers(){
   <small>Ex.: ${f.min} ${f.min>1?'fatias':'fatia'} ${f.pct ? `<s>${brl(ex.price*f.min)}</s>` : ''}<br>${brl(cd(ex.price, f.pct)*f.min)}</small></div>`).join('');
 }
 drawProds(); drawTiers();
+const cats = ['Todos', ...CATS];
+let cat = 'Todos';
+function drawMenu(){
+ $('cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+ $('grid').innerHTML = P.filter(p => cat==='Todos' || p.cat===cat).map(p => `<article class="card"><div class="pic">${pic(p)}</div><h3>${p.name}</h3><p class="sub">${p.sub}</p><p class="d">${p.d}</p>
+  <div class="row"><span class="price">${brl(p.price)}</span>${nudge(p)}</div>${btnAdd(p)}</article>`).join('');
+}
+drawMenu();
 
 // Combo Monstrinho (fatias de brownie, 4 ou 6)
 let COMBO = {tamanhos:[4,6], sabores:['f1','f2','f3','f4'], desconto:0};
@@ -705,7 +750,7 @@ const drawArt = (anim) => {
 };
 const drawFlav = () => {
  $('sizes').innerHTML = COMBO.tamanhos.map(n => `<button class="opt" data-size="${n}" aria-pressed="${n===size}"><b>${n} fatias</b><span>mistura à vontade</span></button>`).join('');
- $('flav').innerHTML = COMBO.sabores.map(id => { const p = find(id); return `<div class="fl" id="fl-${p.id}"><img src="img/${p.img}-p.webp" alt=""><b>${p.name}<small>${p.sub} · ${offCombo(size) ? `<s>${brl(p.price)}</s> ${brl(cd(p.price, offCombo(size)))}` : brl(p.price)}</small></b>
+ $('flav').innerHTML = COMBO.sabores.map(id => { const p = find(id); return `<div class="fl" id="fl-${p.id}"><img src="img/${p.img}-q.webp" alt=""><b>${p.name}<small>${p.sub} · ${offCombo(size) ? `<s>${brl(p.price)}</s> ${brl(cd(p.price, offCombo(size)))}` : brl(p.price)}</small></b>
   <div class="qty"><div><button data-bdec="${p.id}" aria-label="Menos ${p.name}">−</button><output>0</output><button data-binc="${p.id}" aria-label="Mais ${p.name}">+</button></div></div></div>`; }).join('');
  updBox();
 };
@@ -943,7 +988,9 @@ document.addEventListener('click', e => {
  const row = e.target.closest('.fl'); if (row && !e.target.closest('button')) { boxAdd(row.id.slice(3)); return; }
  const t = e.target.closest('button'); if (!t) return;
  const ds = t.dataset;
- if (ds.sabor) { const [g,id] = ds.sabor.split(':'); selG[g] = id; drawProds(); return; }
+ if (ds.cat) { cat = ds.cat; drawMenu(); return; }
+ if (ds.acc) { accOpen = accOpen === ds.acc ? '' : ds.acc; drawProds(); return; }
+ if (ds.sabor) { const [g,id] = ds.sabor.split(':'); selG[g] = id; accOpen = ''; drawProds(); return; }
  if (ds.add) { const p=find(ds.add); cart[p.id] ||= {pid:p.id,name:p.name,price:p.price,qty:0}; cart[p.id].qty++; render(); flash(p.id); px('track','AddToCart',{content_ids:[p.id],content_name:p.name,content_type:'product',value:p.price,currency:'BRL'}); }
  if (ds.inc) { cart[ds.inc].qty++; render(); }
  if (ds.more && cart[ds.more]) { cart[ds.more].qty++; justAdded = ds.more; render(); justAdded = null; px('track','AddToCart',{content_ids:[cart[ds.more].pid||ds.more],content_type:'product',value:cd(cart[ds.more].price),currency:'BRL'}); }
@@ -1060,7 +1107,7 @@ fetch(API + 'config', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then
  if (c.combo) COMBO = c.combo; if (c.leveMais) LM = c.leveMais;
  Object.entries(c.produtos || {}).forEach(([id,v]) => { const p = find(id); if (p) p.price = v.preco; });
  Object.values(cart).forEach(l => { if (l.pid) l.price = find(l.pid).price; if (l.combo) l.price = comboPrice(l.combo.sabores); });
- drawProds(); drawTiers();
+ drawProds(); drawTiers(); drawMenu();
  drawFlav(); setPayUI(); setDate($('fDate').value); render();
 }).catch(() => {});
 {
@@ -1099,7 +1146,7 @@ fetch(API + 'config', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then
 }
 // motion: reveal on scroll, header shadow, eyes follow pointer
 document.documentElement.classList.add('js');
-const revealSel = ['.sec-head','.builder .wrap>div:first-child','.box-art','.story-art','.story .wrap>div:last-child','.how>div>h2','.step','details','.big-cta','footer .wrap>div'];
+const revealSel = ['.sec-head','#cardapio .cats','.builder .wrap>div:first-child','.box-art','.story-art','.story .wrap>div:last-child','.how>div>h2','.step','details','.big-cta','footer .wrap>div'];
 const targets = [];
 revealSel.forEach(sel => document.querySelectorAll(sel).forEach(el => { el.dataset.r = ''; targets.push(el); }));
 document.querySelectorAll('#grid .card').forEach(el => { el.dataset.r = ''; targets.push(el); });
