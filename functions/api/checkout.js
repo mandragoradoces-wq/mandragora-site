@@ -37,6 +37,7 @@ export async function onRequestPost({ request, env }) {
     if (cep && cep.length !== 8) return erro('Confira o CEP do endereço.');
     end = { rua, numero, bairro, complemento, cep };
     if (!rua || !numero || !bairro) return erro('Falta completar o endereço de entrega (rua, número e bairro).');
+    if (ENTREGA.bairros[bairro] === undefined) return erro('Escolha o seu bairro na lista. Se não achar, chame a gente no WhatsApp.');
     endereco = `${rua}, ${numero}${complemento ? ` (${complemento})` : ''} · ${bairro} · ${ENTREGA.cidade}/${ENTREGA.uf}${cep ? ` · CEP ${cep.slice(0, 5)}-${cep.slice(5)}` : ''}` +
       (referencia ? ` · Referência: ${referencia}` : '');
   }
@@ -76,10 +77,10 @@ export async function onRequestPost({ request, env }) {
   const subtotal = items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
   let frete = '';
   if (recebimento === 'entrega') {
-    const taxa = freteDe(subtotal);
-    if (taxa > 0) items.push({ id: 'entrega', title: `Entrega em ${ENTREGA.cidade}`, quantity: 1, unit_price: taxa });
+    const taxa = freteDe(subtotal, end.bairro);
+    if (taxa > 0) items.push({ id: 'entrega', title: `Entrega · ${end.bairro}`, quantity: 1, unit_price: taxa });
     frete = taxa > 0 ? brl(taxa) : 'Grátis';
-    linhas.push(`Entrega em ${ENTREGA.cidade}: ${frete}`);
+    linhas.push(`Entrega (${end.bairro}): ${frete}`);
   }
   const total = Math.round(items.reduce((s, i) => s + i.unit_price * i.quantity, 0) * 100) / 100;
 
