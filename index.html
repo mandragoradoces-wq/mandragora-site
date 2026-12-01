@@ -271,13 +271,16 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 /* leve mais, pague menos */
 .promo{position:relative;margin:14px 0 4px;border-radius:20px;padding:14px 14px 14px;background:linear-gradient(135deg,#FFF1F6,#FFF6E3);border:1.5px dashed #FF4F9166;overflow:hidden}
 .promo.on{border-style:solid;border-color:var(--pink);background:linear-gradient(135deg,#FFE3EE,#FFEFD0)}
-.promo h4{margin:0;font:700 17px/1.2 Fredoka,sans-serif;color:var(--choc);display:flex;align-items:center;gap:8px}
+.promo h4{margin:0;font:700 17px/1.25 Fredoka,sans-serif;color:var(--choc);display:block}
 .promo h4 b{color:var(--pink)}
 .promo p{margin:4px 0 0;font-size:13px;color:var(--soft);font-weight:600}
 .promo p strong{color:var(--choc)}
-.pbar{height:8px;border-radius:99px;background:#FF4F9122;margin:10px 0 2px;overflow:hidden}
-.pbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#FF7FB0,var(--pink));transition:width .6s cubic-bezier(.3,1.4,.5,1)}
-.pbar-lb{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--soft)}
+.pbar{position:relative;height:8px;border-radius:99px;background:#FF4F9122;margin:12px 0 20px}
+.pbar em{position:absolute;top:-6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;font:800 10px/1 Nunito,sans-serif;font-style:normal;color:var(--soft)}
+.pbar em b{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #FF4F9155;display:grid;place-items:center;font-size:10px;color:var(--soft);transition:.3s}
+.pbar em.ok b{background:var(--pink);border-color:var(--pink);color:#fff}.pbar em.ok{color:var(--pink)}
+.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FF7FB0,var(--pink));transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.pbar-lb{display:flex;justify-content:flex-start;font-size:11px;font-weight:800;color:var(--soft);margin-top:-4px}
 .pmore{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:800 14px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;animation:nudge 2.6s ease-in-out 1s infinite}
 .pmore:hover{background:var(--pinkd)}.pmore s{opacity:.7;font-weight:700}
 @keyframes nudge{0%,86%,100%{transform:none}90%{transform:scale(1.04)}95%{transform:scale(.99)}}
@@ -289,13 +292,81 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .promo .seal{position:absolute;right:-10px;top:-10px;width:60px;height:60px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:700 15px/1 Fredoka,sans-serif;transform:rotate(12deg);box-shadow:0 6px 14px #FF4F9144}
 .promo.on .seal{animation:seal .7s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes seal{from{transform:rotate(-30deg) scale(0)}}
-.promo .seal+*{padding-right:50px}.promo h4{flex-wrap:wrap}
+.promo .seal+*{padding-right:50px}
 .burst{position:absolute;inset:0;pointer-events:none}
 .burst i{position:absolute;left:50%;top:40%;width:8px;height:8px;border-radius:2px;animation:boom .9s ease-out forwards}
 @keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 .item .was{text-decoration:line-through;color:var(--soft);font-weight:600;margin-right:4px;font-size:12px}
 .item small.dc{color:var(--pink)}
 #descLine span:last-child{color:var(--pink);font-weight:800}
+/* ---------- hero: pedido rápido ---------- */
+.hero p.lead2{margin-bottom:22px}
+.qp{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:0 18px 40px #54251F12;max-width:520px;margin:0 0 18px}
+.qtabs{display:flex;gap:4px;background:#FFF4EA;border-radius:999px;padding:4px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}.qtabs::-webkit-scrollbar{display:none}
+.qtabs button{flex:1;border:0;background:transparent;border-radius:999px;min-height:36px;padding:0 12px;font:800 13px Nunito,sans-serif;color:var(--soft);cursor:pointer;white-space:nowrap;transition:.2s}
+.qtabs button[aria-selected=true]{background:var(--pink);color:#fff;box-shadow:0 4px 12px #FF4F9144}
+.qbody{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.qimg{border-radius:16px;overflow:hidden;background:#F58AAE;aspect-ratio:3/4}.qimg img{width:100%;height:100%;object-fit:cover;display:block;animation:fadeImg .35s ease}
+@keyframes fadeImg{from{opacity:.3;transform:scale(1.04)}}
+.qinfo b{display:block;font:700 18px/1.15 Fredoka,sans-serif;color:var(--choc)}.qinfo>small{display:block;font-size:13px;color:var(--soft);font-weight:700;margin:2px 0 8px}
+.qrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.qrow .addc{flex:1;min-width:190px}
+.qpromo{margin:10px 2px 0 !important;font-size:13px !important;color:var(--choc) !important;font-weight:700;text-align:center}.qpromo b{color:var(--pink)}
+.hero .cta{gap:6px 18px}
+/* sabores */
+.sab{display:flex;flex-wrap:wrap;gap:6px}
+.sb{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:32px;padding:0 12px;font:800 12px Nunito,sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
+.sb:hover{border-color:var(--pink)}.sb[aria-pressed=true]{background:var(--tp);border-color:var(--pink);color:var(--pink)}
+.addc{width:100%;gap:8px}.addc svg{width:18px;height:18px}
+.addc:active{transform:scale(.97)}
+.nudge{font-size:12px;font-weight:700;color:var(--soft);text-align:right;line-height:1.2}.nudge b{color:var(--pink)}
+/* ---------- cardápio ---------- */
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 14px 30px #54251F14}
+.pcard .img{aspect-ratio:4/4.4;background:#F58AAE;position:relative;overflow:hidden}.pcard .img img{width:100%;height:100%;object-fit:cover;display:block;animation:fadeImg .35s ease}
+.pcard .pb{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard h3{color:var(--pink);font-size:22px}.pcard .cnt{margin:-4px 0 2px;font-size:13px;font-weight:800;color:var(--soft)}
+.pcard .d{font-size:13px;color:var(--soft);line-height:1.5;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pcard .d b{color:var(--ink)}
+.pcard .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px}
+@media(max-width:640px){
+ .prods{grid-template-columns:1fr;gap:14px}
+ .pcard{display:grid;grid-template-columns:38% minmax(0,1fr)}
+ .pcard .img{aspect-ratio:auto;min-height:100%}
+ .pcard .pb{padding:12px 12px 14px;gap:6px}.pcard h3{font-size:18px}
+ .pcard .d{-webkit-line-clamp:2;font-size:12px}
+ .pcard .row{flex-direction:column;align-items:flex-start;gap:0}.pcard .nudge{text-align:left}
+ .pcard .sb{min-height:30px;padding:0 10px;font-size:11px}
+ .pcard .addc{min-height:44px;font-size:13px;padding:0 10px}
+ .qbody{grid-template-columns:78px minmax(0,1fr)}
+ .qinfo .sab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}.qinfo .sab::-webkit-scrollbar{display:none}.qinfo .sb{flex:none}
+ .hero p{margin:14px 0 20px}
+}
+/* ---------- promoção leve mais ---------- */
+.leve{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;background:linear-gradient(135deg,#FFE3EE,#FFF1D6);border-radius:32px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden}
+.leve::before,.leve::after{content:"";position:absolute;border-radius:50%;background:#fff6;pointer-events:none}.leve::before{width:260px;height:260px;right:-80px;top:-90px}.leve::after{width:160px;height:160px;left:-50px;bottom:-60px}
+.leve h2{font-size:clamp(30px,4vw,46px);margin:10px 0 12px}.leve p{color:var(--soft);margin:0 0 22px;max-width:30em}
+.xmas-tag{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#C0263B;font:800 13px Nunito,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px #C0263B18}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative}
+.tier{background:#fffc;border:1.5px solid #fff;border-radius:22px;padding:16px 12px 14px;text-align:center;display:grid;gap:4px;justify-items:center}
+.tier.on{background:#fff}.tier.top{border-color:var(--pink);box-shadow:0 14px 30px #FF4F9133;transform:translateY(-8px)}
+.tier .mons{display:flex;justify-content:center;height:58px;align-items:flex-end;margin-bottom:4px}
+.tier .mons span{width:44px;margin:0 -8px;animation:hop 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*.18s)}
+.tier .mons svg{width:100%;display:block;filter:drop-shadow(0 4px 4px #54251F22)}
+@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-8px)}}
+.tier>b{font:700 17px Fredoka,sans-serif}
+.tier .off{font:700 22px Fredoka,sans-serif;color:var(--pink)}.tier:not(.on) .off{font-size:15px;color:var(--soft)}
+.tier small{font-size:11px;color:var(--soft);font-weight:700;line-height:1.3}.tier small s{opacity:.8}
+@media(max-width:860px){.leve{grid-template-columns:1fr}}
+@media(max-width:480px){.leve{padding:22px 16px}.tiers{gap:6px}.tier{padding:12px 4px}.tier:not(.on) .off{font-size:12px}.tier small{font-size:10px}.tier .mons span{width:34px;margin:0 -7px}.tier .off{font-size:18px}.tier>b{font-size:14px}}
+/* ---------- Natal ---------- */
+.hat{position:absolute;pointer-events:none;z-index:2}
+.art .hat{width:46%;left:41%;top:-6%;transform:rotate(14deg);animation:bob 6s ease-in-out infinite}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-20px;width:var(--s);height:var(--s);border-radius:50%;background:var(--c);opacity:.7;animation:fall var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translate(var(--dx),110vh)}}
+.hero{position:relative}.hero .wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
 .err{color:#d12a5c;font-size:13px;font-weight:700;min-height:1em}
 #mini{display:none}
 .dextra{display:grid;gap:8px;margin-top:14px}.dextra:empty{display:none}
@@ -327,11 +398,11 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
  <path id="spk" d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z"/>
 </defs></svg>
 
-<div class="notice"><b>Leve 2+ doces e ganhe 10% OFF</b><span class="nt-x"> · Delivery em Itapema · seg a sex, 9h às 19h · sáb, 9h às 12h · Frete grátis acima de R$ 100</span></div>
+<div class="notice">🎄 <b>Natal Mandrágora:</b> leve 2 doces e ganhe 10% OFF · leve 3 ou mais e ganhe <b>15% OFF</b><span class="nt-x"> · Delivery em Itapema, seg a sex 9h às 19h, sáb 9h às 12h</span></div>
 <header>
  <nav class="nav" aria-label="Principal">
   <a class="logo" href="#topo" aria-label="Mandrágora Doces, início"><span class="m-pink"></span><svg class="word" viewBox="0 0 1502 353" aria-hidden="true"><use href="#mWord"/></svg></a>
-  <div class="links"><a href="#destaques">Doces</a><a href="#caixa">Monte seu combo</a><a href="#cardapio">Cardápio</a><a href="#historia">Nossa história</a><a href="#duvidas">Dúvidas</a></div>
+  <div class="links"><a href="#cardapio">Cardápio</a><a href="#leve">Promoção</a><a href="#caixa">Monte seu combo</a><a href="#historia">Nossa história</a><a href="#duvidas">Dúvidas</a></div>
   <button class="bag" id="openCart" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="count">0</i></button>
  </nav>
 </header>
@@ -343,7 +414,8 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
    <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itapema - SC</p>
    <h1>Um feitiço em cada <em>mordida.</em></h1>
    <p>Brownies, sobremesas no pote e docinhos feitos à mão, cada um com um monstrinho desenhado só pra você.</p>
-   <div class="cta"><a class="btn pink arrow" href="#destaques">Fazer pedido</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
+   <div class="qp" id="quick"></div>
+   <div class="cta"><a class="btn ghost arrow" href="#cardapio">Ver cardápio completo</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
    <div class="facts">
     <span><span class="m-pink"></span>Feito à mão</span>
     <span><span class="m-cream"></span>Desenhado um a um</span>
@@ -354,10 +426,22 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
  </div>
 </section>
 
-<section class="band" id="destaques" style="padding-top:0">
+<section class="band" id="cardapio" style="padding-top:0">
  <div class="wrap">
-  <div class="sec-head"><h2>Os queridinhos</h2><a class="btn ghost arrow" href="#cardapio">Ver cardápio completo</a></div>
-  <div class="feat" id="feat"></div>
+  <div class="sec-head"><h2>Nosso <em>cardápio</em></h2><p>Escolha o doce, troque o sabor ali mesmo e coloque na sacola. Produção em pequenos lotes: pedindo antes, seu sabor está garantido.</p></div>
+  <div class="prods" id="prods"></div>
+ </div>
+</section>
+
+<section class="band" id="leve" style="padding-top:0">
+ <div class="wrap leve">
+  <div class="leve-copy">
+   <span class="xmas-tag">🎄 Especial de Natal</span>
+   <h2>Quanto mais monstrinhos, <em>mais mágica.</em></h2>
+   <p>O desconto vale pra <b>todos os doces da sacola</b>, inclusive no Combo Monstrinho. Misture como quiser: o desconto aparece sozinho.</p>
+   <a class="btn pink arrow" href="#cardapio">Escolher meus doces</a>
+  </div>
+  <div class="tiers" id="tiers"></div>
  </div>
 </section>
 
@@ -365,7 +449,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
  <div class="wrap">
   <div>
    <h2>Monte seu <em>Combo Monstrinho</em></h2>
-   <p class="lead">Escolha 4 ou 6 fatias de brownie, misture os sabores do seu jeito e deixe um recadinho. O preço vai se ajustando conforme você monta, e <b>todo combo já sai com 10% OFF</b>.</p>
+   <p class="lead">Escolha 4 ou 6 fatias de brownie, misture os sabores do seu jeito e deixe um recadinho. O preço vai se ajustando conforme você monta, e <b>todo combo já sai com 15% OFF</b>.</p>
    <div class="bx">
     <h3>Tamanho</h3>
     <div class="sizes" id="sizes"></div>
@@ -377,15 +461,6 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
    </div>
   </div>
   <div class="box-art" id="boxArt" aria-hidden="true"></div>
- </div>
-</section>
-
-<section class="band" id="cardapio">
- <div class="wrap">
-  <div class="sec-head"><h2>Cardápio</h2><p>Produção em pequenos lotes. Pedindo antes, seu sabor está garantido.</p></div>
-  <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
-  <div class="grid" id="grid"></div>
-  <p class="note">Sabores, descrições e preços de exemplo: troque pelos reais antes de divulgar.</p>
  </div>
 </section>
 
@@ -545,8 +620,11 @@ document.querySelectorAll('.m-pink').forEach(e => e.innerHTML = mon(C.pink,C.cho
 document.querySelectorAll('.m-cream').forEach(e => e.innerHTML = mon(C.cream,C.choc,'#FFF4E0'));
 document.querySelectorAll('.m-choc').forEach(e => e.innerHTML = mon(C.choc,C.cream,C.choc));
 const sp = (x,y,s) => `<svg class="spk" style="left:${x}%;top:${y}%;width:${s}px" viewBox="-10 -10 20 20"><use href="#spk"/></svg>`;
+const HAT = `<svg class="hat" viewBox="0 0 200 170" aria-hidden="true"><path d="M24 132C34 78 72 26 132 18c34-4 58 18 54 52-10-10-22-15-34-11-22 8-6 44 14 73z" fill="#E3263F"/><path d="M132 18c34-4 58 18 54 52-10-10-22-15-34-11-8-26-28-36-20-41z" fill="#B81C33" opacity=".55"/><circle cx="184" cy="76" r="17" fill="#fff"/><circle cx="179" cy="71" r="6" fill="#F2ECE8"/><rect x="10" y="120" width="180" height="38" rx="19" fill="#fff"/><path d="M22 140c20 6 40-6 60 0s40 6 60 0 30-4 40 0" stroke="#F2ECE8" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+const SNOW = () => `<div class="snow" aria-hidden="true">${Array.from({length:26}, (_,i) => `<i style="left:${Math.random()*100}%;--s:${4+Math.random()*7}px;--c:${['#FFB3CF','#FFE5AF','#fff','#FFC6DA'][i%4]};--t:${9+Math.random()*10}s;--dl:-${Math.random()*18}s;--dx:${Math.random()*80-40}px"></i>`).join('')}</div>`;
 $('heroArt').innerHTML = `<div class="disc"></div><div class="main"><svg viewBox="0 0 715.64 710.14" id="heroMon"><use href="#mBody" fill="${C.pink}"/><use href="#mMouth" fill="${C.choc}"/><use href="#mTooth" fill="${C.cream}"/><g class="look" id="look"><g class="eyes"><use href="#mEyes" fill="${C.choc}"/></g></g></svg></div>
- <div class="side"><div class="ph">${pic(find('f2'))}</div></div><div class="peek"><div class="ph">${pic(find('p3'))}</div></div>${sp(18,14,22)}${sp(84,18,16)}${sp(90,60,12)}${sp(10,50,12)}`;
+ <div class="side"><div class="ph">${pic(find('f2'))}</div></div><div class="peek"><div class="ph">${pic(find('p3'))}</div></div>${sp(18,14,22)}${sp(84,18,16)}${sp(90,60,12)}${sp(10,50,12)}${HAT}`;
+document.querySelector('.hero').insertAdjacentHTML('afterbegin', SNOW());
 $('storyArt').innerHTML = `<svg viewBox="0 0 400 330" style="inset:0;width:100%;height:100%">
  ${monAt(36,70,190,C.cream,C.choc,'#FFF4E0')}
  ${monAt(208,118,150,C.pink,C.choc,C.cream)}
@@ -557,24 +635,56 @@ $('waFloat').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Man
 $('waFloat').addEventListener('click', () => px('track','Contact'));
 
 // featured + menu
-$('feat').innerHTML = ['f3','f4','p3','s1','g1'].map(id => { const p = find(id); return `<article class="fcard"><div class="img">${pic(p)}</div><div class="fb">
- <h3>${p.name}</h3><p class="sub">${p.sub}</p>
- <div class="row"><span class="price" data-p="${p.id}">${brl(p.price)}</span><button class="plus" data-add="${p.id}" aria-label="Adicionar ${p.name}">+</button></div></div></article>`; }).join('');
-const cats = ['Todos', ...CATS];
-let cat = 'Todos';
-const drawMenu = () => {
- $('cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('grid').innerHTML = P.filter(p => cat==='Todos' || p.cat===cat).map(p => `<article class="card"><div class="pic">${pic(p)}</div><h3>${p.name}</h3><p class="sub">${p.sub}</p><p class="d">${p.d}</p>
-  <div class="row"><span class="price" data-p="${p.id}">${brl(p.price)}</span><button class="plus" data-add="${p.id}" aria-label="Adicionar ${p.name}">+</button></div></article>`).join('');
-};
-drawMenu();
+let LM = {faixas:[{min:2,pct:10},{min:3,pct:15}]}; // leve mais, pague menos (o servidor manda o valor oficial)
+const pctDe = u => (LM.faixas||[]).reduce((p,f) => u >= f.min && f.pct > p ? f.pct : p, 0);
+const proxFaixa = u => (LM.faixas||[]).filter(f => f.min > u).sort((a,b) => a.min-b.min)[0];
+const maxPct = () => pctDe(99);
+const offCombo = n => pctDe(n); // combo já tem várias fatias: ganha o desconto sozinho
+const cd = (p, pct = pctAt()) => Math.round(p * (100 - pct)) / 100;
+const GRUPOS = [
+ {id:'fatia', nome:'Fatia de brownie', curto:'Fatias', itens:['f3','f2','f4','f1'], tag:'Mais pedido'},
+ {id:'pote', nome:'Brownie de pote', curto:'Potes', itens:['p3','p1','p2']},
+ {id:'brig', nome:'Caixa de brigadeiros', curto:'Brigadeiros', itens:['g1','g2','g3']},
+ {id:'pave', nome:'Pavêhomora', curto:'Pavê', itens:['s1'], tag:'Novidade'},
+];
+const selG = Object.fromEntries(GRUPOS.map(g => [g.id, g.itens[0]]));
+let heroG = 'fatia';
+const grupoDe = id => GRUPOS.find(g => g.itens.includes(id));
+const sabores = g => g.itens.length > 1 ? `<div class="sab" role="group" aria-label="Sabor">${g.itens.map(id => { const p = find(id); return `<button type="button" class="sb" data-sabor="${g.id}:${id}" aria-pressed="${selG[g.id]===id}">${p.name}</button>`; }).join('')}</div>` : '';
+const nudge = p => maxPct() ? `<small class="nudge">Levando 3+: <b>${brl(cd(p.price, maxPct()))}</b> cada</small>` : '';
+const btnAdd = p => `<button class="btn pink addc" data-add="${p.id}" aria-label="Adicionar ${p.name} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Adicionar ao carrinho</button>`;
+function drawProds(){
+ $('prods').innerHTML = GRUPOS.map(g => { const p = find(selG[g.id]); return `<article class="pcard" data-g="${g.id}">
+  <div class="img">${pic(p)}${g.tag ? `<span class="tag">${g.tag}</span>` : ''}</div>
+  <div class="pb"><h3>${g.nome}</h3>
+   ${g.itens.length > 1 ? `<p class="cnt">${g.itens.length} sabores · escolha o seu</p>` : `<p class="cnt">${p.sub}</p>`}
+   ${sabores(g)}
+   <p class="d">${g.itens.length > 1 ? `<b>${p.sub}.</b> ` : ''}${p.d}</p>
+   <div class="row"><span class="price">${brl(p.price)}</span>${nudge(p)}</div>
+   ${btnAdd(p)}</div></article>`; }).join('');
+ drawQuick();
+}
+function drawQuick(){
+ const g = GRUPOS.find(x => x.id === heroG), p = find(selG[g.id]);
+ $('quick').innerHTML = `<div class="qtabs" role="tablist">${GRUPOS.map(x => `<button type="button" role="tab" data-qg="${x.id}" aria-selected="${x.id===heroG}">${x.curto}</button>`).join('')}</div>
+  <div class="qbody"><div class="qimg">${pic(p, true)}</div><div class="qinfo"><b>${g.itens.length > 1 ? p.name : g.nome}</b><small>${p.sub}</small>${sabores(g)}
+  <div class="qrow"><span class="price">${brl(p.price)}</span>${btnAdd(p)}</div></div></div>
+  ${maxPct() ? `<p class="qpromo">🎁 Leve 2: <b>10% OFF</b> · Leve 3+: <b>15% OFF</b></p>` : ''}`;
+}
+function drawTiers(){
+ const ex = find('f3'), fx = LM.faixas || [];
+ const t = [{min:1,pct:0}, ...fx];
+ $('tiers').innerHTML = t.map((f,i) => `<div class="tier${f.pct ? ' on' : ''}${i===t.length-1 ? ' top' : ''}">
+  <div class="mons">${Array.from({length:f.min}, (_,k) => `<span style="--k:${k}">${mon([C.pink,C.cream,C.choc][k%3], k%3===2?C.cream:C.choc, k%3===2?C.pink:C.cream)}</span>`).join('')}</div>
+  <b>${f.min}${i===t.length-1 ? ' ou mais' : f.min===1 ? ' doce' : ' doces'}</b>
+  <span class="off">${f.pct ? f.pct+'% OFF' : 'preço normal'}</span>
+  <small>Ex.: ${f.min} ${f.min>1?'fatias':'fatia'} ${f.pct ? `<s>${brl(ex.price*f.min)}</s>` : ''}<br>${brl(cd(ex.price, f.pct)*f.min)}</small></div>`).join('');
+}
+drawProds(); drawTiers();
 
 // Combo Monstrinho (fatias de brownie, 4 ou 6)
 let COMBO = {tamanhos:[4,6], sabores:['f1','f2','f3','f4'], desconto:0};
 const comboPrice = arr => Math.round(arr.reduce((t,id) => t + find(id).price, 0) * (100 - COMBO.desconto)) / 100;
-let LM = {minUnidades:2, pct:10}; // leve mais, pague menos (o servidor manda o valor oficial)
-const offCombo = n => LM.pct > 0 && n >= LM.minUnidades ? LM.pct : 0; // combo já tem várias fatias: ganha o desconto sozinho
-const cd = (p, pct = pctAt()) => Math.round(p * (100 - pct)) / 100;
 let size = 4, slots = Array(4).fill(null);
 const filled = () => slots.filter(Boolean).length;
 const cnt = id => slots.filter(x => x === id).length;
@@ -644,7 +754,7 @@ const save = () => { try { localStorage.setItem('mdg-cart3', JSON.stringify(cart
 const sum = () => Object.values(cart).reduce((s,l) => s + l.price*l.qty, 0);
 // Leve mais, pague menos (valores oficiais vêm do servidor em c.leveMais)
 const unid = () => Object.values(cart).reduce((a,l) => a + l.qty * (l.combo ? l.combo.n : 1), 0);
-const pctAt = (u = unid()) => LM.pct > 0 && u >= LM.minUnidades ? LM.pct : 0;
+const pctAt = (u = unid()) => pctDe(u);
 const sumD = () => Object.values(cart).reduce((s,l) => s + cd(l.price)*l.qty, 0);
 const economia = () => Math.round((sum() - sumD()) * 100) / 100;
 const mode = () => document.querySelector('input[name=mode]:checked').value;
@@ -682,7 +792,7 @@ const setDate = d => {
 function message(){
  const lines = Object.values(cart).map(l => `• ${l.qty}x ${l.name}${l.pid?` (${find(l.pid).sub})`:''}${l.detail?` (${l.detail})`:''}: ${brl(l.price*l.qty)}`);
  let m = `Olá, Mandrágora! Quero fazer um pedido:\n\n${lines.join('\n')}\n\nSubtotal: ${brl(sum())}`;
- if (economia()) m += `\nDesconto leve mais (${LM.pct}%): −${brl(economia())}`;
+ if (economia()) m += `\nDesconto leve mais (${pctAt()}%): −${brl(economia())}`;
  if (mode()==='Entrega') m += `\nEntrega (${$('fBairro').value}): ${fee() ? brl(fee()) : 'grátis'}`;
  m += `\nTotal: ${brl(sumD()+fee())}`;
  m += `\n\nNome: ${$('fName').value.trim()}\nWhatsApp: ${$('fPhone').value.trim()}${$('fEmail').value.trim() ? `\nE-mail: ${$('fEmail').value.trim()}` : ''}\nRecebimento: ${mode()}`;
@@ -737,27 +847,30 @@ function render(){
 let promoAntes = null;
 function drawPromo(){
  const u = unid(), el = $('promo');
- if (!u || !LM.pct) { el.innerHTML = ''; promoAntes = u ? pctAt() : null; return; }
- const ativo = pctAt() > 0, falta = Math.max(0, LM.minUnidades - u);
- const pctBar = Math.min(100, u / LM.minUnidades * 100);
- const bar = `<div class="pbar"><i style="width:${pctBar}%"></i></div><div class="pbar-lb"><span>${u} ${u===1?'doce':'doces'}</span><span>${LM.minUnidades}+ = ${LM.pct}% OFF</span></div>`;
- if (ativo) {
-  el.innerHTML = `<div class="promo on"><span class="seal">-${LM.pct}%</span><div><h4>✨ <span>Feitiço ativado!</span></h4>
-   <p>Você ganhou <strong>${LM.pct}% OFF em todos os doces</strong> e está economizando <strong>${brl(economia())}</strong>.</p></div>${bar}</div>`;
-  if (promoAntes === 0) { confete(el.firstElementChild); toast(`${LM.pct}% OFF desbloqueado ✨`); }
+ if (!u || !maxPct()) { el.innerHTML = ''; promoAntes = u ? pctAt() : null; return; }
+ const pct = pctAt(), prox = proxFaixa(u), topo = Math.max(...LM.faixas.map(f => f.min));
+ const marcas = LM.faixas.map(f => `<em style="left:${f.min/topo*100}%" class="${u>=f.min?'ok':''}"><b>${f.min}</b>${f.pct}%</em>`).join('');
+ const bar = `<div class="pbar"><i style="width:${Math.min(100, u/topo*100)}%"></i>${marcas}</div><div class="pbar-lb"><span>${u} ${u===1?'doce':'doces'} na sacola</span></div>`;
+ const ks = Object.keys(cart), ult = cart[ks[ks.length-1]], base = ult.pid ? find(ult.pid) : null;
+ const precoPrev = base ? base.price : ult.price;
+ let corpo;
+ if (!prox) {
+  corpo = `<span class="seal">-${pct}%</span><div><h4>✨ <span>Desconto máximo ativado!</span></h4>
+   <p>Você ganhou <strong>${pct}% OFF em todos os doces</strong> e está economizando <strong>${brl(economia())}</strong>.</p></div>${bar}`;
  } else {
-  // sugestão: mais um do último doce adicionado + outros sabores
-  const ks = Object.keys(cart), ult = cart[ks[ks.length-1]];
-  const base = ult.pid ? find(ult.pid) : null;
-  const precoPrev = base ? base.price : ult.price;
-  const ecoPrev = Math.round((sum() + precoPrev - [...Object.values(cart).map(l=>cd(l.price,LM.pct)*l.qty), cd(precoPrev,LM.pct)].reduce((a,b)=>a+b,0)) * 100) / 100;
-  const sug = ['f3','f4','f2','p3','g1','s1','f1','p1'].filter(id => !cart[id]).slice(0,4).map(find).filter(Boolean);
-  el.innerHTML = `<div class="promo"><span class="seal">-${LM.pct}%</span><div><h4>Leve mais ${falta} e ganhe <b>${LM.pct}% OFF</b></h4>
-   <p>O desconto vale pra <strong>todos os doces</strong> da sacola. Com mais ${falta===1?'um':falta}, você economiza <strong>${brl(ecoPrev)}</strong>.</p></div>${bar}
-   <button class="pmore" type="button" data-more="${ks[ks.length-1]}">+ Mais ${falta===1?'um igual':falta+' iguais'} por <s>${brl(precoPrev)}</s> ${brl(cd(precoPrev,LM.pct))}</button>
-   ${sug.length ? `<div class="psug" aria-label="Ou escolha outro">${sug.map(p => `<button type="button" data-add="${p.id}" aria-label="Adicionar ${p.name}">${pic(p,true)}<span>${p.name}<small><s>${brl(p.price)}</s>${brl(cd(p.price,LM.pct))}</small></span></button>`).join('')}</div>` : ''}</div>`;
+  const falta = prox.min - u;
+  const depois = Object.values(cart).reduce((a,l) => a + cd(l.price, prox.pct)*l.qty, 0) + cd(precoPrev, prox.pct) * falta;
+  const ecoPrev = Math.round((sum() + precoPrev*falta - depois) * 100) / 100;
+  const sug = ['f3','p3','s1','g1','f4','p2','f2','g2'].filter(id => !cart[id]).slice(0,4).map(find).filter(Boolean);
+  corpo = `<span class="seal">-${prox.pct}%</span><div>`
+   + (pct ? `<h4>✨ ${pct}% OFF ativado! Leve mais ${falta} e ganhe <b>${prox.pct}% OFF</b></h4><p>Você já economiza <strong>${brl(economia())}</strong>. Com mais ${falta===1?'um':falta}, a economia sobe pra <strong>${brl(ecoPrev)}</strong>.</p>`
+         : `<h4>Leve mais ${falta} e ganhe <b>${prox.pct}% OFF</b></h4><p>O desconto vale pra <strong>todos os doces</strong> da sacola. Com mais ${falta===1?'um':falta}, você economiza <strong>${brl(ecoPrev)}</strong>.</p>`)
+   + `</div>${bar}<button class="pmore" type="button" data-more="${ks[ks.length-1]}">+ Mais ${falta===1?'um igual':falta+' iguais'} por <s>${brl(precoPrev)}</s> ${brl(cd(precoPrev,prox.pct))}</button>`
+   + (sug.length ? `<div class="psug" aria-label="Ou escolha outro">${sug.map(p => `<button type="button" data-add="${p.id}" aria-label="Adicionar ${p.name}">${pic(p,true)}<span>${p.name}<small><s>${brl(p.price)}</s>${brl(cd(p.price,prox.pct))}</small></span></button>`).join('')}</div>` : '');
  }
- promoAntes = pctAt();
+ el.innerHTML = `<div class="promo${pct?' on':''}">${corpo}</div>`;
+ if (promoAntes !== null && pct > promoAntes) { confete(el.firstElementChild); toast(`${pct}% OFF desbloqueado ✨`); }
+ promoAntes = pct;
 }
 function confete(host){
  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -774,8 +887,8 @@ function summary(){
  $('feeLbl').textContent = $('fBairro').value ? `Entrega · ${$('fBairro').value}` : 'Entrega';
  $('fee').textContent = !sum() ? '—' : gratis ? 'Grátis' : taxaBairro() !== undefined ? brl(fee()) : 'a calcular';
  $('total').textContent = brl(sumD()+fee());
- $('descLine').hidden = !economia(); $('descLbl').textContent = `Desconto leve mais (${LM.pct}%)`; $('desc').textContent = '−' + brl(economia());
- $('mini').textContent = !sum() ? '' : `Doces ${brl(sum())}` + (economia() ? ` −${LM.pct}%` : '') + (ent ? (taxaBairro() !== undefined ? ` + entrega ${$('fee').textContent}` : '') : ' · retirada grátis');
+ $('descLine').hidden = !economia(); $('descLbl').textContent = `Desconto leve mais (${pctAt()}%)`; $('desc').textContent = '−' + brl(economia());
+ $('mini').textContent = !sum() ? '' : `Doces ${brl(sum())}` + (economia() ? ` −${pctAt()}%` : '') + (ent ? (taxaBairro() !== undefined ? ` + entrega ${$('fee').textContent}` : '') : ' · retirada grátis');
  $('freeHint').textContent = ent && sum() > 0 && sum() < ENT.gratisAcima ? `Faltam ${brl(ENT.gratisAcima - sum())} para o frete grátis` : '';
  $('addrWrap').style.display = $('feeLine').style.display = ent ? '' : 'none';
  $('pickWrap').style.display = ent ? 'none' : '';
@@ -828,11 +941,12 @@ document.addEventListener('click', e => {
  const row = e.target.closest('.fl'); if (row && !e.target.closest('button')) { boxAdd(row.id.slice(3)); return; }
  const t = e.target.closest('button'); if (!t) return;
  const ds = t.dataset;
+ if (ds.sabor) { const [g,id] = ds.sabor.split(':'); selG[g] = id; drawProds(); return; }
+ if (ds.qg) { heroG = ds.qg; drawQuick(); return; }
  if (ds.add) { const p=find(ds.add); cart[p.id] ||= {pid:p.id,name:p.name,price:p.price,qty:0}; cart[p.id].qty++; render(); flash(p.id); px('track','AddToCart',{content_ids:[p.id],content_name:p.name,content_type:'product',value:p.price,currency:'BRL'}); }
  if (ds.inc) { cart[ds.inc].qty++; render(); }
  if (ds.more && cart[ds.more]) { cart[ds.more].qty++; justAdded = ds.more; render(); justAdded = null; px('track','AddToCart',{content_ids:[cart[ds.more].pid||ds.more],content_type:'product',value:cd(cart[ds.more].price),currency:'BRL'}); }
  if (ds.dec) { if (--cart[ds.dec].qty <= 0) delete cart[ds.dec]; render(); }
- if (ds.cat) { cat = ds.cat; drawMenu(); document.querySelectorAll('#grid .card').forEach((c,k) => { c.classList.add('fadein'); c.style.animationDelay = k*40+'ms'; }); }
  if (ds.size && +ds.size !== size) { size = +ds.size; const keep = slots.filter(Boolean).slice(0,size); slots = [...keep, ...Array(size-keep.length).fill(null)]; drawArt(true); drawFlav(); }
  if (ds.binc) boxAdd(ds.binc);
  if (ds.bdec) boxRemove(ds.bdec);
@@ -945,7 +1059,7 @@ fetch(API + 'config', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then
  if (c.combo) COMBO = c.combo; if (c.leveMais) LM = c.leveMais;
  Object.entries(c.produtos || {}).forEach(([id,v]) => { const p = find(id); if (p) p.price = v.preco; });
  Object.values(cart).forEach(l => { if (l.pid) l.price = find(l.pid).price; if (l.combo) l.price = comboPrice(l.combo.sabores); });
- document.querySelectorAll('[data-p]').forEach(e => e.textContent = brl(find(e.dataset.p).price));
+ drawProds(); drawTiers();
  drawFlav(); setPayUI(); setDate($('fDate').value); render();
 }).catch(() => {});
 {
@@ -984,7 +1098,7 @@ fetch(API + 'config', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then
 }
 // motion: reveal on scroll, header shadow, eyes follow pointer
 document.documentElement.classList.add('js');
-const revealSel = ['.sec-head','.fcard','#cardapio .cats','.builder .wrap>div:first-child','.box-art','.story-art','.story .wrap>div:last-child','.how>div>h2','.step','details','.big-cta','footer .wrap>div'];
+const revealSel = ['.sec-head','.pcard','.leve-copy','.tier','.builder .wrap>div:first-child','.box-art','.story-art','.story .wrap>div:last-child','.how>div>h2','.step','details','.big-cta','footer .wrap>div'];
 const targets = [];
 revealSel.forEach(sel => document.querySelectorAll(sel).forEach(el => { el.dataset.r = ''; targets.push(el); }));
 document.querySelectorAll('#grid .card').forEach(el => { el.dataset.r = ''; targets.push(el); });
