@@ -1,6 +1,6 @@
 // POST /api/checkout  ·  recebe a sacola, recalcula tudo com os preços oficiais
 // e cria o pagamento no Mercado Pago (Checkout Pro via API de Orders). Devolve o link de pagamento.
-import { PRODUTOS, COMBO, ENTREGA, LOJA, hoje, dataValida, precoCombo, freteDe } from '../../lib/loja.js';
+import { LEVE_MAIS, comDesconto, PRODUTOS, COMBO, ENTREGA, LOJA, hoje, dataValida, precoCombo, freteDe } from '../../lib/loja.js';
 import { criarLinkInfinitePay } from '../../lib/infinitepay.js';
 
 const erro = (msg, status = 400) => Response.json({ error: msg }, { status });
@@ -74,7 +74,14 @@ export async function onRequestPost({ request, env }) {
   }
   if (!items.length) return erro('Sua sacola está vazia.');
 
-  const subtotal = items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
+  const subtotal = items.reduce((s, i) => s + i.unit_price * i.quantity, 0); // antes do desconto (vale pro frete grátis)
+  // Leve mais, pague menos: X+ doces na sacola = Y% em cada doce
+  const unidades = items.reduce((s, i) => s + i.quantity, 0);
+  if (LEVE_MAIS.pct > 0 && unidades >= LEVE_MAIS.minUnidades) {
+    const economia = items.reduce((s, i) => s + (i.unit_price - comDesconto(i.unit_price, LEVE_MAIS.pct)) * i.quantity, 0);
+    items.forEach(i => { i.unit_price = comDesconto(i.unit_price, LEVE_MAIS.pct); i.title = `${i.title} (-${LEVE_MAIS.pct}%)`; });
+    linhas.push(`Desconto leve mais (${LEVE_MAIS.pct}%): -${brl(Math.round(economia * 100) / 100)}`);
+  }
   let frete = '';
   if (recebimento === 'entrega') {
     const taxa = freteDe(subtotal, end.bairro);

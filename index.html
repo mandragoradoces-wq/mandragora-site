@@ -263,6 +263,37 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .rcard{background:var(--bg);border-radius:28px;padding:28px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 60px #0003;animation:artIn .5s cubic-bezier(.34,1.4,.64,1) both}
 .rmon{width:110px;margin:0 auto 12px;animation:hop 1s ease .3s}.rcard h3{font-size:26px}.rcard p{color:var(--soft);margin:10px 0 20px}
 .ract{display:grid;gap:10px}
+.notice b{font-weight:800}@media (max-width:700px){.nt-x{display:none}}
+.loc{display:inline-flex;align-items:center;gap:6px;font:800 13px Nunito,sans-serif;color:var(--choc);background:var(--tp);border-radius:999px;padding:6px 12px 6px 9px;margin:0 0 14px;letter-spacing:.2px}
+.loc svg{width:16px;height:16px;color:var(--pink)}
+/* leve mais, pague menos */
+.promo{position:relative;margin:14px 0 4px;border-radius:20px;padding:14px 14px 14px;background:linear-gradient(135deg,#FFF1F6,#FFF6E3);border:1.5px dashed #FF4F9166;overflow:hidden}
+.promo.on{border-style:solid;border-color:var(--pink);background:linear-gradient(135deg,#FFE3EE,#FFEFD0)}
+.promo h4{margin:0;font:700 17px/1.2 Fredoka,sans-serif;color:var(--choc);display:flex;align-items:center;gap:8px}
+.promo h4 b{color:var(--pink)}
+.promo p{margin:4px 0 0;font-size:13px;color:var(--soft);font-weight:600}
+.promo p strong{color:var(--choc)}
+.pbar{height:8px;border-radius:99px;background:#FF4F9122;margin:10px 0 2px;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#FF7FB0,var(--pink));transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.pbar-lb{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--soft)}
+.pmore{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:800 14px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;animation:nudge 2.6s ease-in-out 1s infinite}
+.pmore:hover{background:var(--pinkd)}.pmore s{opacity:.7;font-weight:700}
+@keyframes nudge{0%,86%,100%{transform:none}90%{transform:scale(1.04)}95%{transform:scale(.99)}}
+.psug{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.psug::-webkit-scrollbar{display:none}
+.psug button{flex:none;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:6px 10px 6px 6px;cursor:pointer;font:700 12px Nunito,sans-serif;color:var(--ink);text-align:left}
+.psug button:hover{border-color:var(--pink)}
+.psug img{width:34px;height:34px;border-radius:9px;object-fit:cover}
+.psug small{display:block;color:var(--pink);font-weight:800}.psug s{color:var(--soft);font-weight:600;margin-right:3px}
+.promo .seal{position:absolute;right:-10px;top:-10px;width:60px;height:60px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:700 15px/1 Fredoka,sans-serif;transform:rotate(12deg);box-shadow:0 6px 14px #FF4F9144}
+.promo.on .seal{animation:seal .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes seal{from{transform:rotate(-30deg) scale(0)}}
+.promo .seal+*{padding-right:50px}.promo h4{flex-wrap:wrap}
+.burst{position:absolute;inset:0;pointer-events:none}
+.burst i{position:absolute;left:50%;top:40%;width:8px;height:8px;border-radius:2px;animation:boom .9s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.item .was{text-decoration:line-through;color:var(--soft);font-weight:600;margin-right:4px;font-size:12px}
+.item small.dc{color:var(--pink)}
+#descLine span:last-child{color:var(--pink);font-weight:800}
 .err{color:#d12a5c;font-size:13px;font-weight:700;min-height:1em}
 #mini{display:none}
 .dextra{display:grid;gap:8px;margin-top:14px}.dextra:empty{display:none}
@@ -294,7 +325,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
  <path id="spk" d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z"/>
 </defs></svg>
 
-<div class="notice">Delivery em Itapema · seg a sex, 9h às 19h · sáb, 9h às 12h · Frete grátis acima de R$ 100</div>
+<div class="notice"><b>Leve 2+ doces e ganhe 10% OFF</b><span class="nt-x"> · Delivery em Itapema · seg a sex, 9h às 19h · sáb, 9h às 12h · Frete grátis acima de R$ 100</span></div>
 <header>
  <nav class="nav" aria-label="Principal">
   <a class="logo" href="#topo" aria-label="Mandrágora Doces, início"><span class="m-pink"></span><svg class="word" viewBox="0 0 1502 353" aria-hidden="true"><use href="#mWord"/></svg></a>
@@ -307,6 +338,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
 <section class="band hero">
  <div class="wrap">
   <div class="copy">
+   <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itapema - SC</p>
    <h1>Um feitiço em cada <em>mordida.</em></h1>
    <p>Brownies, sobremesas no pote e docinhos feitos à mão, cada um com um monstrinho desenhado só pra você.</p>
    <div class="cta"><a class="btn pink arrow" href="#destaques">Fazer pedido</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
@@ -416,6 +448,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
   <div class="dhead"><h3 id="dtitle">Sua sacola</h3><button class="x" id="closeCart" aria-label="Fechar sacola">×</button></div>
   <div class="dbody">
    <div id="items"></div>
+   <div id="promo"></div>
    <button class="btn keep" type="button" id="keep">Continuar escolhendo</button>
    <form id="orderForm" novalidate>
     <label>Seu nome<input id="fName" autocomplete="name" placeholder="Como podemos te chamar?"></label>
@@ -456,6 +489,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
   </div>
   <div class="dfoot" id="dfoot">
    <div class="line"><span>Subtotal</span><span id="sub">R$ 0,00</span></div>
+   <div class="line" id="descLine" hidden><span id="descLbl">Desconto</span><span id="desc"></span></div>
    <div class="line" id="feeLine"><span id="feeLbl">Entrega</span><span id="fee">—</span></div>
    <p class="freehint" id="freeHint"></p>
    <div class="total"><span>Total<small id="mini"></small></span><span id="total">R$ 0,00</span></div>
@@ -596,11 +630,18 @@ function pixelInit(id){
  fbq('init', String(id)); fbq('track', 'PageView'); PIX = true;
  pq.splice(0).forEach(a => { try { fbq(...a); } catch(e) {} });
 }
-const pxItens = () => Object.values(cart).map(l => ({id: l.pid || 'combo' + (l.combo ? l.combo.n : ''), quantity: l.qty, item_price: l.price}));
-const pxValor = () => Math.round(Object.values(cart).reduce((a,l) => a + l.price*l.qty, 0) * 100) / 100;
+const pxItens = () => Object.values(cart).map(l => ({id: l.pid || 'combo' + (l.combo ? l.combo.n : ''), quantity: l.qty, item_price: cd(l.price)}));
+const pxValor = () => Math.round(sumD() * 100) / 100;
 pixelInit('1503341474981076'); // Pixel da Mandrágora (o do Cloudflare, se existir, é ignorado depois que este carrega)
 const save = () => { try { localStorage.setItem('mdg-cart3', JSON.stringify(cart)); } catch(e) {} };
 const sum = () => Object.values(cart).reduce((s,l) => s + l.price*l.qty, 0);
+// Leve mais, pague menos (valores oficiais vêm do servidor em c.leveMais)
+let LM = {minUnidades:2, pct:10};
+const unid = () => Object.values(cart).reduce((a,l) => a + l.qty, 0);
+const pctAt = (u = unid()) => LM.pct > 0 && u >= LM.minUnidades ? LM.pct : 0;
+const cd = (p, pct = pctAt()) => Math.round(p * (100 - pct)) / 100;
+const sumD = () => Object.values(cart).reduce((s,l) => s + cd(l.price)*l.qty, 0);
+const economia = () => Math.round((sum() - sumD()) * 100) / 100;
 const mode = () => document.querySelector('input[name=mode]:checked').value;
 const thumb = l => l.pid ? pic(find(l.pid), true) : l.combo ? pic(find(l.combo.sabores[0]), true) : mon(C.pink,C.choc,C.cream);
 let ENT = {cidade:'Itapema', uf:'SC', gratisAcima:100, bairros:{'Morretes':5,'Jardim Praia Mar':6,'Tabuleiro':6,'Meia Praia':8,'Centro':8,'Várzea':8,'Casa Branca':8,'Sertão do Trombudo':8,'Alto São Bento':10,'Sertãozinho':10,'Canto da Praia':10,'Ilhota':12}};
@@ -636,8 +677,9 @@ const setDate = d => {
 function message(){
  const lines = Object.values(cart).map(l => `• ${l.qty}x ${l.name}${l.pid?` (${find(l.pid).sub})`:''}${l.detail?` (${l.detail})`:''}: ${brl(l.price*l.qty)}`);
  let m = `Olá, Mandrágora! Quero fazer um pedido:\n\n${lines.join('\n')}\n\nSubtotal: ${brl(sum())}`;
+ if (economia()) m += `\nDesconto leve mais (${LM.pct}%): −${brl(economia())}`;
  if (mode()==='Entrega') m += `\nEntrega (${$('fBairro').value}): ${fee() ? brl(fee()) : 'grátis'}`;
- m += `\nTotal: ${brl(sum()+fee())}`;
+ m += `\nTotal: ${brl(sumD()+fee())}`;
  m += `\n\nNome: ${$('fName').value.trim()}\nWhatsApp: ${$('fPhone').value.trim()}${$('fEmail').value.trim() ? `\nE-mail: ${$('fEmail').value.trim()}` : ''}\nRecebimento: ${mode()}`;
  if (mode()==='Entrega') m += `\nEndereço: ${addrTxt()}`; else if (RETIRADA) m += `\nRetirada em: ${RETIRADA}`;
  m += `\nData: ${$('dateTxt').textContent}`;
@@ -689,11 +731,45 @@ function render(){
  const total = Object.values(cart).reduce((a,l)=>a+l.qty,0);
  if (total > (+$('count').textContent||0)) replay($('openCart'),'wig');
  $('count').textContent = total;
- $('items').innerHTML = keys.length ? keys.map(k => { const l=cart[k]; return `<div class="item${k===justAdded?' just':''}"><div class="th">${thumb(l)}</div><div><b>${l.name}</b><span>${l.detail||brl(l.price)+' cada'}</span></div>
-  <div class="qty"><div><button data-dec="${k}" aria-label="Diminuir">−</button><output>${l.qty}</output><button data-inc="${k}" aria-label="Aumentar">+</button></div><small>${brl(l.price*l.qty)}</small></div></div>`; }).join('')
+ $('items').innerHTML = keys.length ? keys.map(k => { const l=cart[k]; return `<div class="item${k===justAdded?' just':''}"><div class="th">${thumb(l)}</div><div><b>${l.name}</b><span>${l.detail ? l.detail : pctAt() ? `<s class="was">${brl(l.price)}</s>${brl(cd(l.price))} cada` : brl(l.price)+' cada'}</span></div>
+  <div class="qty"><div><button data-dec="${k}" aria-label="Diminuir">−</button><output>${l.qty}</output><button data-inc="${k}" aria-label="Aumentar">+</button></div><small class="${pctAt()?'dc':''}">${brl(cd(l.price)*l.qty)}</small></div></div>`; }).join('')
   : `<div class="empty">${mon(C.pink,C.choc,C.cream)}<p>Sua sacola está vazia.<br>O monstrinho está esperando os doces.</p></div>`;
  $('keep').style.display = keys.length ? '' : 'none';
+ drawPromo();
  summary();
+}
+let promoAntes = null;
+function drawPromo(){
+ const u = unid(), el = $('promo');
+ if (!u || !LM.pct) { el.innerHTML = ''; promoAntes = u ? pctAt() : null; return; }
+ const ativo = pctAt() > 0, falta = Math.max(0, LM.minUnidades - u);
+ const pctBar = Math.min(100, u / LM.minUnidades * 100);
+ const bar = `<div class="pbar"><i style="width:${pctBar}%"></i></div><div class="pbar-lb"><span>${u} ${u===1?'doce':'doces'}</span><span>${LM.minUnidades}+ = ${LM.pct}% OFF</span></div>`;
+ if (ativo) {
+  el.innerHTML = `<div class="promo on"><span class="seal">-${LM.pct}%</span><div><h4>✨ <span>Feitiço ativado!</span></h4>
+   <p>Você ganhou <strong>${LM.pct}% OFF em todos os doces</strong> e está economizando <strong>${brl(economia())}</strong>.</p></div>${bar}</div>`;
+  if (promoAntes === 0) { confete(el.firstElementChild); toast(`${LM.pct}% OFF desbloqueado ✨`); }
+ } else {
+  // sugestão: mais um do último doce adicionado + outros sabores
+  const ks = Object.keys(cart), ult = cart[ks[ks.length-1]];
+  const base = ult.pid ? find(ult.pid) : null;
+  const precoPrev = base ? base.price : ult.price;
+  const ecoPrev = Math.round((sum() + precoPrev - [...Object.values(cart).map(l=>cd(l.price,LM.pct)*l.qty), cd(precoPrev,LM.pct)].reduce((a,b)=>a+b,0)) * 100) / 100;
+  const sug = ['f3','f4','f2','p3','g1','s1','f1','p1'].filter(id => !cart[id]).slice(0,4).map(find).filter(Boolean);
+  el.innerHTML = `<div class="promo"><span class="seal">-${LM.pct}%</span><div><h4>Leve mais ${falta} e ganhe <b>${LM.pct}% OFF</b></h4>
+   <p>O desconto vale pra <strong>todos os doces</strong> da sacola. Com mais ${falta===1?'um':falta}, você economiza <strong>${brl(ecoPrev)}</strong>.</p></div>${bar}
+   <button class="pmore" type="button" data-more="${ks[ks.length-1]}">+ Mais ${falta===1?'um igual':falta+' iguais'} por <s>${brl(precoPrev)}</s> ${brl(cd(precoPrev,LM.pct))}</button>
+   ${sug.length ? `<div class="psug" aria-label="Ou escolha outro">${sug.map(p => `<button type="button" data-add="${p.id}" aria-label="Adicionar ${p.name}">${pic(p,true)}<span>${p.name}<small><s>${brl(p.price)}</s>${brl(cd(p.price,LM.pct))}</small></span></button>`).join('')}</div>` : ''}</div>`;
+ }
+ promoAntes = pctAt();
+}
+function confete(host){
+ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const b = document.createElement('div'); b.className = 'burst';
+ const cores = ['#FF4F91','#FFE5AF','#54251F','#FF9EC4','#FFC94D'];
+ for (let i = 0; i < 26; i++) { const t = document.createElement('i'); const a = Math.random()*Math.PI*2, d = 60 + Math.random()*110;
+  t.style.cssText = `background:${cores[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d - 30}px;--r:${Math.random()*540}deg;animation-delay:${Math.random()*.08}s`; b.appendChild(t); }
+ host.appendChild(b); setTimeout(() => b.remove(), 1100);
 }
 function summary(){
  const ent = mode()==='Entrega';
@@ -701,8 +777,9 @@ function summary(){
  const gratis = ENT.gratisAcima && sum() >= ENT.gratisAcima;
  $('feeLbl').textContent = $('fBairro').value ? `Entrega · ${$('fBairro').value}` : 'Entrega';
  $('fee').textContent = !sum() ? '—' : gratis ? 'Grátis' : taxaBairro() !== undefined ? brl(fee()) : `a partir de ${brl(taxaMin())}`;
- $('total').textContent = brl(sum()+fee());
- $('mini').textContent = !sum() ? '' : `Doces ${brl(sum())}` + (ent ? ` + entrega ${$('fee').textContent.replace('a partir de ','a partir de ')}` : ' · retirada grátis');
+ $('total').textContent = brl(sumD()+fee());
+ $('descLine').hidden = !economia(); $('descLbl').textContent = `Desconto leve mais (${LM.pct}%)`; $('desc').textContent = '−' + brl(economia());
+ $('mini').textContent = !sum() ? '' : `Doces ${brl(sum())}` + (economia() ? ` −${LM.pct}%` : '') + (ent ? ` + entrega ${$('fee').textContent.replace('a partir de ','desde ')}` : ' · retirada grátis');
  $('freeHint').textContent = ent && sum() > 0 && sum() < ENT.gratisAcima ? `Faltam ${brl(ENT.gratisAcima - sum())} para o frete grátis` : '';
  $('addrWrap').style.display = $('feeLine').style.display = ent ? '' : 'none';
  $('pickWrap').style.display = ent ? 'none' : '';
@@ -756,6 +833,7 @@ document.addEventListener('click', e => {
  const ds = t.dataset;
  if (ds.add) { const p=find(ds.add); cart[p.id] ||= {pid:p.id,name:p.name,price:p.price,qty:0}; cart[p.id].qty++; render(); flash(p.id); px('track','AddToCart',{content_ids:[p.id],content_name:p.name,content_type:'product',value:p.price,currency:'BRL'}); }
  if (ds.inc) { cart[ds.inc].qty++; render(); }
+ if (ds.more && cart[ds.more]) { cart[ds.more].qty++; justAdded = ds.more; render(); justAdded = null; px('track','AddToCart',{content_ids:[cart[ds.more].pid||ds.more],content_type:'product',value:cd(cart[ds.more].price),currency:'BRL'}); }
  if (ds.dec) { if (--cart[ds.dec].qty <= 0) delete cart[ds.dec]; render(); }
  if (ds.cat) { cat = ds.cat; drawMenu(); document.querySelectorAll('#grid .card').forEach((c,k) => { c.classList.add('fadein'); c.style.animationDelay = k*40+'ms'; }); }
  if (ds.size && +ds.size !== size) { size = +ds.size; const keep = slots.filter(Boolean).slice(0,size); slots = [...keep, ...Array(size-keep.length).fill(null)]; drawArt(true); drawFlav(); }
@@ -825,7 +903,7 @@ fetch(API + 'config', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then
  $('secureTxt').textContent = c.provedor === 'infinitepay' ? 'Pagamento seguro pela InfinitePay · Pix ou cartão em até 12x' : 'Pagamento seguro pelo Mercado Pago · Pix ou cartão';
  if (c.provedor === 'mercadopago') { const sc = document.createElement('script'); sc.src = 'https://www.mercadopago.com/v2/security.js'; sc.setAttribute('view','checkout'); sc.async = true; document.body.appendChild(sc); } maxDays = c.diasMaxAgendamento || maxDays;
  if (c.entrega) { ENT = c.entrega; drawBairros(); } if (c.horarios) HOR = c.horarios; if (typeof c.retirada === 'string') RETIRADA = c.retirada;
- if (c.combo) COMBO = c.combo;
+ if (c.combo) COMBO = c.combo; if (c.leveMais) LM = c.leveMais;
  Object.entries(c.produtos || {}).forEach(([id,v]) => { const p = find(id); if (p) p.price = v.preco; });
  Object.values(cart).forEach(l => { if (l.pid) l.price = find(l.pid).price; if (l.combo) l.price = comboPrice(l.combo.sabores); });
  document.querySelectorAll('[data-p]').forEach(e => e.textContent = brl(find(e.dataset.p).price));

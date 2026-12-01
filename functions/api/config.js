@@ -1,5 +1,5 @@
 // GET /api/config  ·  o site busca aqui preços, frete e horários atualizados
-import { PRODUTOS, COMBO, ENTREGA, RETIRADA, HORARIOS, LOJA, hoje } from '../../lib/loja.js';
+import { LEVE_MAIS, PRODUTOS, COMBO, ENTREGA, RETIRADA, HORARIOS, LOJA, hoje } from '../../lib/loja.js';
 
 export const onRequestGet = ({ env }) =>
   Response.json(
@@ -9,6 +9,7 @@ export const onRequestGet = ({ env }) =>
       provedor: env.INFINITEPAY_HANDLE ? 'infinitepay' : 'mercadopago',
       produtos: PRODUTOS,
       combo: COMBO,
+      leveMais: LEVE_MAIS,
       entrega: ENTREGA,
       retirada: RETIRADA,
       horarios: HORARIOS,
