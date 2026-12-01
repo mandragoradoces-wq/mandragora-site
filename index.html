@@ -303,7 +303,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .hero p.lead2{margin-bottom:22px}
 .qp{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:0 18px 40px #54251F12;max-width:520px;margin:0 0 18px}
 .qtabs{display:flex;gap:4px;background:#FFF4EA;border-radius:999px;padding:4px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}.qtabs::-webkit-scrollbar{display:none}
-.qtabs button{flex:1;border:0;background:transparent;border-radius:999px;min-height:36px;padding:0 12px;font:800 13px Nunito,sans-serif;color:var(--soft);cursor:pointer;white-space:nowrap;transition:.2s}
+.qtabs button{flex:1 0 auto;border:0;background:transparent;border-radius:999px;min-height:36px;padding:0 12px;font:800 13px Nunito,sans-serif;color:var(--soft);cursor:pointer;white-space:nowrap;transition:.2s}
 .qtabs button[aria-selected=true]{background:var(--pink);color:#fff;box-shadow:0 4px 12px #FF4F9144}
 .qbody{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
 .qimg{border-radius:16px;overflow:hidden;background:#F58AAE;aspect-ratio:3/4}.qimg img{width:100%;height:100%;object-fit:cover;display:block;animation:fadeImg .35s ease}
@@ -316,7 +316,7 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .sab{display:flex;flex-wrap:wrap;gap:6px}
 .sb{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:32px;padding:0 12px;font:800 12px Nunito,sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
 .sb:hover{border-color:var(--pink)}.sb[aria-pressed=true]{background:var(--tp);border-color:var(--pink);color:var(--pink)}
-.addc{width:100%;gap:8px}.addc svg{width:18px;height:18px}
+.addc{width:100%;gap:8px;white-space:nowrap}.addc svg{width:18px;height:18px}
 .addc:active{transform:scale(.97)}
 .nudge{font-size:12px;font-weight:700;color:var(--soft);text-align:right;line-height:1.2}.nudge b{color:var(--pink)}
 /* ---------- cardápio ---------- */
@@ -325,20 +325,27 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .pcard:hover{transform:translateY(-5px);box-shadow:0 14px 30px #54251F14}
 .pcard .img{aspect-ratio:4/4.4;background:#F58AAE;position:relative;overflow:hidden}.pcard .img img{width:100%;height:100%;object-fit:cover;display:block;animation:fadeImg .35s ease}
-.pcard .pb{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard .pf{padding:0 16px 18px}
+.pcard .pb{padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pcard h3{color:var(--pink);font-size:22px}.pcard .cnt{margin:-4px 0 2px;font-size:13px;font-weight:800;color:var(--soft)}
 .pcard .d{font-size:13px;color:var(--soft);line-height:1.5;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pcard .d b{color:var(--ink)}
 .pcard .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:4px}
 @media(max-width:640px){
  .prods{grid-template-columns:1fr;gap:14px}
- .pcard{display:grid;grid-template-columns:38% minmax(0,1fr)}
- .pcard .img{aspect-ratio:auto;min-height:100%}
- .pcard .pb{padding:12px 12px 14px;gap:6px}.pcard h3{font-size:18px}
+ .pcard{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:12px;align-items:start}
+ .pcard .img{aspect-ratio:1/1;border-radius:16px}
+ .pcard .tag{top:6px;left:6px;font-size:10px;padding:3px 8px}
+ .pcard .pb{padding:0;gap:6px}.pcard h3{font-size:18px}
+ .pcard .sab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}.pcard .sab::-webkit-scrollbar{display:none}.pcard .sb{flex:none}
+ .pcard .pf{grid-column:1/-1;padding:0}
  .pcard .d{-webkit-line-clamp:2;font-size:12px}
  .pcard .row{flex-direction:column;align-items:flex-start;gap:0}.pcard .nudge{text-align:left}
  .pcard .sb{min-height:30px;padding:0 10px;font-size:11px}
  .pcard .addc{min-height:44px;font-size:13px;padding:0 10px}
  .qbody{grid-template-columns:78px minmax(0,1fr)}
+ .qtabs button{padding:0 10px;font-size:12px}
+ .qrow{flex-direction:column;align-items:stretch;gap:8px}.qrow .addc{min-width:0;font-size:14px;padding:0 12px}
+ .qimg{aspect-ratio:1/1}
  .qinfo .sab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-12px;padding-right:12px}.qinfo .sab::-webkit-scrollbar{display:none}.qinfo .sb{flex:none}
  .hero p{margin:14px 0 20px}
 }
@@ -661,7 +668,7 @@ function drawProds(){
    ${sabores(g)}
    <p class="d">${g.itens.length > 1 ? `<b>${p.sub}.</b> ` : ''}${p.d}</p>
    <div class="row"><span class="price">${brl(p.price)}</span>${nudge(p)}</div>
-   ${btnAdd(p)}</div></article>`; }).join('');
+   </div><div class="pf">${btnAdd(p)}</div></article>`; }).join('');
  drawQuick();
 }
 function drawQuick(){
