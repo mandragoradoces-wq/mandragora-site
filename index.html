@@ -254,7 +254,13 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .dateinp{position:absolute;left:0;bottom:0;width:100%;height:100%;opacity:0;pointer-events:none}
 .dateinp.show{position:static;opacity:1;pointer-events:auto;margin-top:8px}
 .linkbtn{justify-self:start;background:none;border:0;padding:4px 0;color:var(--pink);font:800 13px Nunito,sans-serif;cursor:pointer;text-decoration:underline}
-.walt{text-align:center;font-size:14px;font-weight:700;color:var(--soft);padding:6px}
+.walt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;border:1.5px solid #25D366;color:#128C4A;background:#F1FCF5;font-size:14px;font-weight:800;text-decoration:none;padding:0 14px}.walt:hover{background:#E3F8EA}.walt svg{width:18px;height:18px;color:#25D366}
+.back2{display:none;width:100%;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:14px;font:800 13px Nunito,sans-serif;color:var(--pink);cursor:pointer}.back2 b{color:var(--soft);font-weight:700}
+.prazo{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:#F1FCF5;color:#17663A;font-size:13px;font-weight:700}.prazo:empty{display:none}
+.drawer.p2 #items,.drawer.p2 #promo,.drawer.p2 #keep,.drawer.p2 #prazo,.drawer.p2 #next{display:none !important}
+.drawer.p2 .back2{display:flex}
+.drawer.p1 #orderForm,.drawer.p1 #dextra,.drawer.p1 #send,.drawer.p1 #waAlt,.drawer.p1 #copy,.drawer.p1 #secure,.drawer.p1 #feeLine,.drawer.p1 #err{display:none !important}
+#next.off{opacity:.5;pointer-events:none}
 .secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--soft);margin:0}.secure svg{width:14px}
 .send.loading{pointer-events:none;opacity:.8}.send.loading::after{content:"";width:16px;height:16px;border:2.5px solid #fff;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -567,16 +573,18 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
 
 <div id="shell">
  <div class="veil" id="veil"></div>
- <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+ <aside class="drawer p1" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
   <div class="dhead"><h3 id="dtitle">Sua sacola</h3><button class="x" id="closeCart" aria-label="Fechar sacola">×</button></div>
   <div class="dbody">
+   <button type="button" class="back2" id="back2"><span>← Voltar para a sacola</span><b id="back2Sum"></b></button>
    <div id="items"></div>
    <div id="promo"></div>
+   <p class="prazo" id="prazo"></p>
    <button class="btn keep" type="button" id="keep">Continuar escolhendo</button>
    <form id="orderForm" novalidate>
     <label>Seu nome<input id="fName" autocomplete="name" placeholder="Como podemos te chamar?"></label>
     <label>Seu WhatsApp<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(47) 91234-5678"></label>
-    <label>Seu e-mail <small>(para o comprovante)</small><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"></label>
+    <input id="fEmail" type="hidden">
     <div class="seg" role="radiogroup" aria-label="Forma de receber">
      <label><input type="radio" name="mode" value="Entrega" checked><span>Entrega</span></label>
      <label><input type="radio" name="mode" value="Retirada"><span>Retirada</span></label>
@@ -589,7 +597,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
      <label>Rua<input id="fRua" autocomplete="address-line1" placeholder="Nome da rua ou avenida"></label>
      <div class="two n2">
       <label>Número<input id="fNum" inputmode="numeric" placeholder="123"></label>
-      <label>Complemento <small>(opcional)</small><input id="fComp" autocomplete="address-line2" placeholder="Apto, casa…"></label>
+      <label>Complemento<input id="fComp" autocomplete="address-line2" placeholder="Opcional"></label>
      </div>
      <label>Ponto de referência <small>(opcional)</small><input id="fRef" placeholder="Perto de…"></label>
     </div>
@@ -614,11 +622,12 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
    <div class="line" id="descLine" hidden><span id="descLbl">Desconto</span><span id="desc"></span></div>
    <div class="line" id="feeLine"><span id="feeLbl">Entrega</span><span id="fee">—</span></div>
    <p class="freehint" id="freeHint"></p>
-   <div class="total"><span>Total<small id="mini"></small></span><span id="total">R$ 0,00</span></div>
+   <div class="total"><span><span id="totLbl">Total</span><small id="mini"></small></span><span id="total">R$ 0,00</span></div>
    <p class="err" id="err" role="alert"></p>
+   <button class="btn pink arrow" id="next" type="button">Continuar pedido</button>
    <a class="btn pink send arrow" id="send" href="#" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
    <button class="btn outline" id="copy" type="button">Copiar pedido</button>
-   <a class="walt" id="waAlt" href="#" target="_blank" rel="noopener" hidden>Prefiro combinar pelo WhatsApp</a>
+   <a class="walt" id="waAlt" href="#" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.25.69-1.44 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.93-4.29-5.08-4.49-.14-.2-1.21-1.62-1.21-3.08 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.71-.17 1.41z"/></svg>Prefiro pedir pelo WhatsApp</a>
    <p class="secure" id="secure" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="secureTxt">Pagamento seguro · Pix ou cartão</span></p>
   </div>
  </aside>
@@ -866,7 +875,6 @@ function problem(){
  if (!$('fName').value.trim()) return 'Falta o seu nome.';
  const ph = $('fPhone').value.replace(/\D/g,'');
  if (ph.length < 10 || ph.length > 13) return 'Falta o seu WhatsApp com DDD.';
- if (PAY && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('fEmail').value.trim())) return 'Confira o seu e-mail.';
  if (mode()==='Entrega') { const a = addr();
   if (!a.bairro) return 'Escolha o seu bairro para calcular a entrega.';
   if (a.cep.length !== 8) return 'Falta o CEP do endereço.';
@@ -945,6 +953,13 @@ function summary(){
  const wa = `https://wa.me/${WHATS}?text=${encodeURIComponent(message())}`;
  if (PAY) { $('send').href = '#'; $('waAlt').href = wa; } else $('send').href = bad ? '#' : wa;
  $('err').textContent = touched && bad ? bad : '';
+ if (!unid() && passo === 2) { passo = 1; $('drawer').classList.add('p1'); $('drawer').classList.remove('p2'); }
+ $('next').classList.toggle('off', !unid());
+ $('back2Sum').textContent = unid() ? `${unid()} ${unid()===1?'doce':'doces'} · ${brl(sumD())}` : '';
+ $('prazo').textContent = unid() ? prazoTxt() : '';
+ if (passo === 1) { $('totLbl').textContent = 'Seus doces'; $('total').textContent = brl(sumD());
+  $('mini').textContent = !sum() ? '' : economia() ? `Você economiza ${brl(economia())}` : 'Entrega no próximo passo'; }
+ else $('totLbl').textContent = 'Total';
  save();
 }
 const setPayUI = () => {
@@ -968,7 +983,7 @@ async function pay(){
   const r = await fetch(API + 'checkout', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)});
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.url) throw new Error(j.error || 'Não conseguimos abrir o pagamento agora.');
-  trk.pedido = j.pedido; trkMarca(6); trkEnviar(true);
+  trk.pedido = j.pedido; trkMarca(7); trkEnviar(true);
   try { localStorage.setItem('mdg-last', j.pedido); localStorage.setItem('mdg-last-px', JSON.stringify({pedido:j.pedido, value:(j.total ?? pxValor()), contents:pxItens()})); } catch(e) {}
   px('track','AddPaymentInfo',{value:(j.total ?? pxValor()),currency:'BRL'});
   location.href = j.url;
@@ -979,7 +994,19 @@ async function pay(){
  }
 }
 let justAdded = null, touched = false;
-const flash = k => { justAdded = k; render(); openD(true); const el = document.querySelector('.item.just'); if (el) el.scrollIntoView({block:'nearest'}); setTimeout(()=>{ justAdded = null; }, 50); };
+const flash = k => { justAdded = k; passo = 1; $('drawer').classList.add('p1'); $('drawer').classList.remove('p2'); render(); openD(true); const el = document.querySelector('.item.just'); if (el) el.scrollIntoView({block:'nearest'}); setTimeout(()=>{ justAdded = null; }, 50); };
+let passo = 1;
+const irPasso = n => { passo = unid() ? n : 1; $('drawer').classList.toggle('p1', passo === 1); $('drawer').classList.toggle('p2', passo === 2);
+ $('drawer').querySelector('.dbody').scrollTop = 0; summary();
+ if (passo === 2) { trkMarca(1); trkEnviar(true); setTimeout(() => { if (!$('fName').value) $('fName').focus({preventScroll:true}); }, 250); } };
+$('next').addEventListener('click', () => irPasso(2));
+$('back2').addEventListener('click', () => irPasso(1));
+function prazoTxt(){
+ const h = HOR[dow(TODAY)], agora = nowH();
+ if (h && agora < h[1]) return agora < h[0] ? `🛵 Entregas hoje a partir das ${h[0]}h` : `🛵 Pedindo agora, entregamos hoje até as ${h[1]}h`;
+ const d = nextOk(addDays(TODAY, 1)), hh = HOR[dow(d)];
+ return `🛵 Próxima entrega: ${d === addDays(TODAY,1) ? 'amanhã' : fmtDay(d).split(',')[0].toLowerCase()}, a partir das ${hh[0]}h. Já dá pra garantir o seu!`;
+}
 const openD = v => { $('shell').classList.toggle('open', v); $('drawer').setAttribute('aria-hidden', !v); if (v) $('closeCart').focus(); };
 let tt;
 const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>$('toast').classList.remove('on'), 1800); };
@@ -1007,7 +1034,7 @@ $('addBox').onclick = () => {
  slots = Array(size).fill(null); $('boxNote').value = ''; drawArt(); drawFlav(); flash(Object.keys(cart).pop());
 };
 $('send').addEventListener('click', e => { const bad = problem(); if (bad) { e.preventDefault(); touched = true; summary(); focusFor(bad); erroVisto = bad; trkEnviar(true); return; }
- erroVisto = ''; trkMarca(5); trkEnviar(true); px('track','InitiateCheckout',{contents:pxItens(),content_type:'product',num_items:Object.values(cart).reduce((a,l)=>a+l.qty,0),value:pxValor(),currency:'BRL'}); if (!PAY) px('track','Contact'); if (PAY) { e.preventDefault(); pay(); } });
+ erroVisto = ''; trkMarca(6); trkEnviar(true); px('track','InitiateCheckout',{contents:pxItens(),content_type:'product',num_items:Object.values(cart).reduce((a,l)=>a+l.qty,0),value:pxValor(),currency:'BRL'}); if (!PAY) px('track','Contact'); if (PAY) { e.preventDefault(); pay(); } });
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 let calMonth = '';
 const pad = n => String(n).padStart(2,'0');
@@ -1043,7 +1070,7 @@ $('closeCart').onclick = () => openD(false);
 $('veil').onclick = () => openD(false);
 document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('cal').hidden) { calOpen(false); $('dateBtn').focus(); } else openD(false); });
 // ---------- Carrinho abandonado: guarda até onde a pessoa chegou (aparece no /painel) ----------
-const ETAPAS = ['sacola','contato','whatsapp','entrega','endereco','pagar','pagamento'];
+const ETAPAS = ['sacola','formulario','contato','whatsapp','entrega','endereco','pagar','pagamento'];
 const trk = (() => { let st = {}; try { st = JSON.parse(localStorage.getItem('mdg-trk')) || {}; } catch(e) {}
  if (!st.sid) st = {sid: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'').slice(0,24), etapa: -1};
  return st; })();
@@ -1053,11 +1080,11 @@ const trkNovo = () => { trk.sid = Date.now().toString(36) + Math.random().toStri
 function etapaAgora(){
  if (!unid()) return -1;
  const ph = $('fPhone').value.replace(/\D/g,''), a = addr(), ent = mode()==='Entrega';
- let e = 0;
- if ($('fName').value.trim() || ph.length > 1) e = 1;
- if (ph.length >= 10) e = 2;
- if (e >= 2 && (ent ? a.bairro : true)) e = 3;
- if (e >= 3 && (ent ? a.rua && a.numero : true)) e = 4;
+ let e = passo === 2 ? 1 : 0;
+ if ($('fName').value.trim() || ph.length > 1) e = 2;
+ if (ph.length >= 10) e = 3;
+ if (e >= 3 && (ent ? a.bairro : true)) e = 4;
+ if (e >= 4 && (ent ? a.rua && a.numero : true)) e = 5;
  return e;
 }
 function trkMarca(e){ if (e > trk.etapa) { trk.etapa = e; trkSalvar(); } }
@@ -1093,7 +1120,7 @@ $('copy').onclick = async () => {
 
 drawBairros(); $('bairroWa').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Mandrágora! Vocês entregam no meu bairro? Moro em: ')}`;
 { const mq = matchMedia('(max-width:700px),(max-height:760px)');
-  const place = () => { const alvo = mq.matches ? $('dextra') : $('dfoot'); ['copy','waAlt','secure'].forEach(id => alvo.appendChild($(id))); };
+  const place = () => { const alvo = mq.matches ? $('dextra') : $('dfoot'); ['copy','secure'].forEach(id => alvo.appendChild($(id))); };
   place(); mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place); }
 setPayUI(); setDate(TODAY);
 document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', () => setDate($('fDate').value)));

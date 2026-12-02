@@ -1,6 +1,6 @@
 // Guarda o rascunho da sacola (carrinho abandonado) para aparecer no /painel.
 // O site manda um resumo quando a sacola muda ou quando a pessoa avança no formulário.
-const ETAPAS = ['sacola', 'contato', 'whatsapp', 'entrega', 'endereco', 'pagar', 'pagamento'];
+const ETAPAS = ['sacola', 'formulario', 'contato', 'whatsapp', 'entrega', 'endereco', 'pagar', 'pagamento'];
 const txt = (v, max) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 const num = v => (Number.isFinite(+v) ? Math.round(+v * 100) / 100 : 0);
 

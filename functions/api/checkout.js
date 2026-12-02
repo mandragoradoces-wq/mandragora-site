@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
   const obs = texto(b.obs, 300);
   if (!nome) return erro('Falta o seu nome.');
   if (whatsapp.length < 10 || whatsapp.length > 13) return erro('Confira o número de WhatsApp.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro('Confira o seu e-mail.');
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro('Confira o seu e-mail.'); // opcional: a InfinitePay pede no pagamento
 
   let endereco = '', end = null;
   if (recebimento === 'entrega') {
@@ -113,7 +113,7 @@ export async function onRequestPost({ request, env }) {
   const [primeiro, ...resto] = nome.split(/\s+/);
   const tel = whatsapp.length > 11 ? whatsapp.slice(2) : whatsapp; // tira o 55
   const payer = {
-    email,
+    ...(email ? { email } : {}),
     first_name: primeiro,
     ...(resto.length ? { last_name: resto.join(' ') } : {}),
     phone: { area_code: tel.slice(0, 2), number: tel.slice(2) },
