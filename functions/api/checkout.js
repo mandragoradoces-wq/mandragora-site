@@ -32,13 +32,13 @@ export async function onRequestPost({ request, env }) {
   if (recebimento === 'entrega') {
     const e = b.endereco && typeof b.endereco === 'object' ? b.endereco : {};
     const rua = texto(e.rua, 120), numero = texto(e.numero, 20), bairro = texto(e.bairro, 80);
+    const cidade = ENTREGA.cidades[texto(e.cidade, 40)] ? texto(e.cidade, 40) : 'Itapema', C = ENTREGA.cidades[cidade];
     const complemento = texto(e.complemento, 80), referencia = texto(e.referencia, 120);
-    const cep = String(e.cep || '').replace(/\D/g, '');
-    if (cep && cep.length !== 8) return erro('Confira o CEP do endereço.');
-    end = { rua, numero, bairro, complemento, cep };
+    const cep = C.cep; // CEP geral da cidade
+    end = { rua, numero, bairro, complemento, cep, cidade, uf: C.uf };
     if (!rua || !numero || !bairro) return erro('Falta completar o endereço de entrega (rua, número e bairro).');
-    if (ENTREGA.bairros[bairro] === undefined) return erro('Escolha o seu bairro na lista. Se não achar, chame a gente no WhatsApp.');
-    endereco = `${rua}, ${numero}${complemento ? ` (${complemento})` : ''} · ${bairro} · ${ENTREGA.cidade}/${ENTREGA.uf}${cep ? ` · CEP ${cep.slice(0, 5)}-${cep.slice(5)}` : ''}` +
+    if (C.bairros[bairro] === undefined) return erro('Escolha o seu bairro na lista. Se não achar, chame a gente no WhatsApp.');
+    endereco = `${rua}, ${numero}${complemento ? ` (${complemento})` : ''} · ${bairro} · ${cidade}/${C.uf}${cep ? ` · CEP ${cep.slice(0, 5)}-${cep.slice(5)}` : ''}` +
       (referencia ? ` · Referência: ${referencia}` : '');
   }
 
@@ -85,10 +85,10 @@ export async function onRequestPost({ request, env }) {
   }
   let frete = '';
   if (recebimento === 'entrega') {
-    const taxa = freteDe(subtotal, end.bairro);
-    if (taxa > 0) items.push({ id: 'entrega', title: `Entrega · ${end.bairro}`, quantity: 1, unit_price: taxa });
+    const taxa = freteDe(subtotal, end.bairro, end.cidade);
+    if (taxa > 0) items.push({ id: 'entrega', title: `Entrega · ${end.bairro} (${end.cidade})`, quantity: 1, unit_price: taxa });
     frete = taxa > 0 ? brl(taxa) : 'Grátis';
-    linhas.push(`Entrega (${end.bairro}): ${frete}`);
+    linhas.push(`Entrega (${end.bairro}, ${end.cidade}): ${frete}`);
   }
   const total = Math.round(items.reduce((s, i) => s + i.unit_price * i.quantity, 0) * 100) / 100;
 
@@ -117,7 +117,7 @@ export async function onRequestPost({ request, env }) {
     first_name: primeiro,
     ...(resto.length ? { last_name: resto.join(' ') } : {}),
     phone: { area_code: tel.slice(0, 2), number: tel.slice(2) },
-    ...(end ? { address: { street_name: end.rua, street_number: end.numero, neighborhood: end.bairro, city: ENTREGA.cidade } } : {}),
+    ...(end ? { address: { street_name: end.rua, street_number: end.numero, neighborhood: end.bairro, city: end.cidade } } : {}),
   };
 
   const montar = (completo) => ({
