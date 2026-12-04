@@ -10,7 +10,8 @@ export const onRequestGet = ({ env }) =>
       produtos: PRODUTOS,
       combo: COMBO,
       leveMais: LEVE_MAIS,
-      entrega: ENTREGA,
+      // cidade/uf/bairros no topo: compatibilidade com páginas antigas ainda abertas no celular (só Itapema)
+      entrega: { ...ENTREGA, cidade: 'Itapema', uf: 'SC', bairros: ENTREGA.cidades.Itapema.bairros },
       retirada: RETIRADA,
       horarios: HORARIOS,
       hoje: hoje(),
