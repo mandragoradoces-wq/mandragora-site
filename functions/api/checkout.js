@@ -1,6 +1,6 @@
 // POST /api/checkout  ·  recebe a sacola, recalcula tudo com os preços oficiais
 // e cria o pagamento no Mercado Pago (Checkout Pro via API de Orders). Devolve o link de pagamento.
-import { pctLeveMais, comDesconto, PRODUTOS, COMBO, ENTREGA, LOJA, hoje, dataValida, precoCombo, freteDe } from '../../lib/loja.js';
+import { SHAKE, pctLeveMais, comDesconto, PRODUTOS, COMBO, ENTREGA, LOJA, hoje, dataValida, precoCombo, freteDe } from '../../lib/loja.js';
 import { criarLinkInfinitePay } from '../../lib/infinitepay.js';
 
 const erro = (msg, status = 400) => Response.json({ error: msg }, { status });
@@ -51,10 +51,12 @@ export async function onRequestPost({ request, env }) {
   // ---------- itens (preços sempre daqui do servidor) ----------
   const items = [];
   const linhas = [];
+  const shakes = [];
   for (const it of Array.isArray(b.itens) ? b.itens.slice(0, 30) : []) {
     const p = PRODUTOS[it.id];
     const qtd = inteiro(it.qtd, 1, 50);
     if (!p || !qtd) return erro('Algum item da sacola não existe mais. Atualize a página.');
+    if (SHAKE.ids.includes(it.id)) { shakes.push({ p, qtd }); continue; }
     items.push({ id: it.id, title: `${p.nome} · ${p.tipo}`, description: p.tipo, img: p.img, quantity: qtd, unit_price: p.preco });
     linhas.push(`${qtd}x ${p.nome} (${p.tipo})`);
   }
@@ -72,9 +74,9 @@ export async function onRequestPost({ request, env }) {
     items.push({ id: `combo-${n}`, title: `Combo Monstrinho (${n} fatias)`, description: desc, img: PRODUTOS[sabores[0]].img, quantity: qtd, unit_price: precoCombo(sabores), fatias: n });
     linhas.push(`${qtd}x Combo Monstrinho (${n} fatias): ${desc}${recado ? ` · recado: "${recado}"` : ''}`);
   }
-  if (!items.length) return erro('Sua sacola está vazia.');
+  if (!items.length && !shakes.length) return erro('Sua sacola está vazia.');
 
-  const subtotal = items.reduce((s, i) => s + i.unit_price * i.quantity, 0); // antes do desconto (vale pro frete grátis)
+  let subtotal = items.reduce((s, i) => s + i.unit_price * i.quantity, 0); // antes do desconto (vale pro frete grátis)
   // Leve mais, pague menos: X+ doces na sacola = Y% em cada doce
   const unidades = items.reduce((s, i) => s + i.quantity * (i.fatias || 1), 0); // combo conta cada fatia
   const pct = pctLeveMais(unidades);
@@ -82,6 +84,17 @@ export async function onRequestPost({ request, env }) {
     const economia = items.reduce((s, i) => s + (i.unit_price - comDesconto(i.unit_price, pct)) * i.quantity, 0);
     items.forEach(i => { i.unit_price = comDesconto(i.unit_price, pct); i.title = `${i.title} (-${pct}%)`; });
     linhas.push(`Desconto leve mais (${pct}%): -${brl(Math.round(economia * 100) / 100)}`);
+  }
+  // M-Shake: pares a R$ 34,90 (fora do desconto leve mais)
+  const nShakes = shakes.reduce((s, x) => s + x.qtd, 0);
+  if (nShakes) {
+    const preco1 = shakes[0].p.preco, pares = Math.floor(nShakes / 2), sobra = nShakes % 2;
+    const sabores = shakes.map(x => `${x.qtd} ${x.p.nome.replace('M-Shake ', '')}`).join(', ');
+    if (pares) items.push({ id: 'mshake-2', title: 'M-Shake · 2 por R$ 34,90', description: sabores, img: 'mshake-morango', quantity: pares, unit_price: SHAKE.par });
+    if (sobra) items.push({ id: 'mshake-1', title: 'M-Shake', description: sabores, img: 'mshake-morango', quantity: 1, unit_price: preco1 });
+    shakes.forEach(x => linhas.push(`${x.qtd}x ${x.p.nome}`));
+    subtotal += shakes.reduce((t, x) => t + x.p.preco * x.qtd, 0); // shakes também contam pro frete grátis
+    if (pares) linhas.push(`M-Shake 2 por ${brl(SHAKE.par)}: -${brl(Math.round(pares * (preco1 * 2 - SHAKE.par) * 100) / 100)}`);
   }
   let frete = '';
   if (recebimento === 'entrega') {

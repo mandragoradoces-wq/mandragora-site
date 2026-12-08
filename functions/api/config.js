@@ -1,5 +1,5 @@
 // GET /api/config  ·  o site busca aqui preços, frete e horários atualizados
-import { LEVE_MAIS, PRODUTOS, COMBO, ENTREGA, RETIRADA, HORARIOS, LOJA, hoje } from '../../lib/loja.js';
+import { SHAKE, LEVE_MAIS, PRODUTOS, COMBO, ENTREGA, RETIRADA, HORARIOS, LOJA, hoje } from '../../lib/loja.js';
 
 export const onRequestGet = ({ env }) =>
   Response.json(
@@ -10,6 +10,7 @@ export const onRequestGet = ({ env }) =>
       produtos: PRODUTOS,
       combo: COMBO,
       leveMais: LEVE_MAIS,
+      shake: SHAKE,
       // cidade/uf/bairros no topo: compatibilidade com páginas antigas ainda abertas no celular (só Itapema)
       entrega: { ...ENTREGA, cidade: 'Itapema', uf: 'SC', bairros: ENTREGA.cidades.Itapema.bairros },
       retirada: RETIRADA,
