@@ -44,8 +44,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .nav{max-width:1180px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;margin-right:auto}
 .logo>span svg{width:44px;height:44px;display:block}.logo .word{height:34px;width:auto;aspect-ratio:1502/353;fill:var(--choc)}
-.links{display:flex;gap:26px;font-weight:700;font-size:15px}
-.links a{text-decoration:none;padding:8px 0}.links a:hover{color:var(--pink)}
+.links{display:flex;gap:clamp(14px,2vw,26px);font-weight:700;font-size:15px}
+.links a{text-decoration:none;padding:8px 0;white-space:nowrap}.links a:hover{color:var(--pink)}
 .bag{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:var(--tp);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .bag svg{width:22px}.bag i{position:absolute;top:-2px;right:-2px;font:800 11px/18px Nunito,sans-serif;font-style:normal;background:var(--pink);color:#fff;border-radius:999px;min-width:18px;padding:0 5px}
 @media(max-width:820px){.links{display:none}}
@@ -409,6 +409,18 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
  .card .row{flex-direction:column;align-items:flex-start;gap:0}.card .nudge{text-align:left;font-size:11px}
 }
 .card .addc{margin-top:6px;min-height:42px;font-size:14px}
+/* Carol no hero */
+.carol{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 16px 10px 10px;margin-top:22px;max-width:460px;box-shadow:0 12px 28px #54251F10}
+.carol img{width:78px;height:96px;object-fit:cover;border-radius:16px;border:3px solid var(--pink);flex:none;transform:rotate(-3deg)}
+.carol b{display:block;font:700 18px Fredoka,sans-serif;color:var(--choc)}.carol span{display:block;font-size:13px;color:var(--soft);line-height:1.45;margin-top:2px}
+@media(max-width:760px){.carol{margin:2px 0 14px;padding:8px 12px 8px 8px;gap:10px}.carol img{width:58px;height:70px;border-width:2px}.carol b{font-size:16px}.carol span{font-size:12px}}
+/* Encomendas */
+.enc-wrap{padding:0 max(5vw,16px) clamp(32px,5vw,56px)}
+.enc{display:flex;align-items:center;gap:18px;background:var(--choc);color:#FFE5AF;border-radius:24px;padding:18px 22px;box-shadow:0 16px 34px -14px #54251F99}
+.enc-ic{font-size:34px;width:60px;height:60px;border-radius:18px;background:#ffffff14;display:grid;place-items:center;flex:none}
+.enc-tx{flex:1}.enc-tx b{display:block;font:700 clamp(17px,2vw,21px) Fredoka,sans-serif;color:#fff}.enc-tx span{display:block;font-size:14px;opacity:.85;margin-top:2px}
+.enc-btn{background:#25D366;color:#fff;gap:8px;white-space:nowrap;min-height:50px}.enc-btn:hover{background:#1fbd5a}.enc-btn svg{width:20px;height:20px}
+@media(max-width:760px){.enc{flex-direction:column;align-items:stretch;text-align:center;gap:12px;padding:18px}.enc-ic{margin:0 auto}.enc-btn{width:100%}}
 /* ---------- M-Shake ---------- */
 .mshake{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFE3EE 0%,#FFF6E6 55%,#FFE9C7 100%);padding-block:clamp(48px,7vw,88px)}
 .mshake .wrap{position:relative;z-index:1}
@@ -493,11 +505,11 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
  <path id="spk" d="M0-10Q2-2 10 0Q2 2 0 10Q-2 2-10 0Q-2-2 0-10Z"/>
 </defs></svg>
 
-<div class="notice">🎄 <b>Natal Mandrágora:</b> leve 2 doces e ganhe 10% OFF · leve 3 ou mais e ganhe <b>15% OFF</b><span class="nt-x"> · Delivery em Itapema e Porto Belo, seg a sex 9h às 19h, sáb 9h às 12h</span></div>
+<div class="notice">🎄 <b>Natal Mandrágora:</b> leve 2 doces e ganhe 10% OFF · leve 3 ou mais e ganhe <b>15% OFF</b><span class="nt-x"> · Delivery em Itapema e Porto Belo, seg a sáb, 12h às 19h</span></div>
 <header>
  <nav class="nav" aria-label="Principal">
   <a class="logo" href="#topo" aria-label="Mandrágora Doces, início"><span class="m-pink"></span><svg class="word" viewBox="0 0 1502 353" aria-hidden="true"><use href="#mWord"/></svg></a>
-  <div class="links"><a href="#mshake" class="nav-new">M-Shake</a><a href="#cardapio">Cardápio</a><a href="#leve">Promoção</a><a href="#caixa">Monte seu combo</a><a href="#historia">Nossa história</a><a href="#duvidas">Dúvidas</a></div>
+  <div class="links"><a href="#mshake" class="nav-new">M-Shake</a><a href="#cardapio">Cardápio</a><a href="#caixa">Monte seu combo</a><a href="#encomendas">Encomendas</a><a href="#historia">Nossa história</a><a href="#duvidas">Dúvidas</a></div>
   <button class="bag" id="openCart" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><i id="count">0</i></button>
  </nav>
 </header>
@@ -511,6 +523,10 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
    <p>Brownies, sobremesas no pote e docinhos feitos à mão. Neste Natal, <b>leve 2 doces e ganhe 10% OFF</b>, ou <b>leve 3 ou mais e ganhe 15% OFF</b> em tudo, até no combo.</p>
    <div class="tiers" id="tiers"></div>
    <div class="cta"><a class="btn pink arrow" href="#pedir">Escolher meus doces</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
+   <div class="carol" id="carol">
+    <img src="img/carol.webp" alt="Carol, confeiteira e fundadora da Mandrágora" width="320" height="400" onerror="this.closest('.carol').remove()">
+    <div><b>Feito pela Carol 💗</b><span>Confeiteira e fundadora da Mandrágora. Cada doce sai da cozinha dela, feito e desenhado à mão.</span></div>
+   </div>
   </div>
   <div class="hprods" id="pedir"><div class="prods" id="prods"></div></div>
  </div>
@@ -553,6 +569,14 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
   <div class="cats" id="cats" role="group" aria-label="Categorias"></div>
   <div class="grid" id="grid"></div>
  </div>
+</section>
+
+<section class="enc-wrap" id="encomendas">
+ <div class="wrap"><div class="enc">
+  <div class="enc-ic" aria-hidden="true">🎂</div>
+  <div class="enc-tx"><b>Encomendas para festas, aniversários e empresas</b><span>Pedidos em quantidade, mesa de doces ou lembrancinhas: conta pra gente o que você precisa que a gente monta com você.</span></div>
+  <a class="btn enc-btn" id="encWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.25.69-1.44 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.93-4.29-5.08-4.49-.14-.2-1.21-1.62-1.21-3.08 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.71-.17 1.41z"/></svg>Fazer encomenda no WhatsApp</a>
+ </div></div>
 </section>
 
 <section class="band builder" id="caixa">
@@ -602,7 +626,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
   </div>
   <div>
    <h2 style="margin-bottom:8px">Dúvidas</h2>
-   <details><summary>Dá para pedir para hoje?</summary><p>Dá sim, dentro do horário de delivery: segunda a sexta, das 9h às 19h, e sábado, das 9h às 12h. Fora desse horário, o pedido fica agendado como encomenda para o próximo dia de entrega. Também dá para escolher outra data direto na sacola.</p></details>
+   <details><summary>Dá para pedir para hoje?</summary><p>Dá sim, dentro do horário de delivery: de segunda a sábado, das 12h às 19h. Fora desse horário, o pedido fica agendado como encomenda para o próximo dia de entrega. Também dá para escolher outra data direto na sacola.</p></details>
    <details><summary>Vocês entregam?</summary><p>Entregamos em Itapema e em Porto Belo. A taxa depende do bairro e você vê o valor certinho ao escolher a cidade e o bairro na sacola. Pedidos acima de R$ 100 têm frete grátis.</p></details>
    <details><summary>Como conservar os doces?</summary><p>Brownies de pote e o pavê vão direto para a geladeira. Fatias de brownie e brigadeiros ficam bem em local fresco, sempre bem fechados.</p></details>
    <details><summary>Fazem encomenda para festas?</summary><p>Fazemos quantidades maiores para festas e eventos. Coloque os detalhes nas observações do pedido ou chame a gente direto no WhatsApp.</p></details>
@@ -625,7 +649,7 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
    <p class="about">Brownies, sobremesas no pote e docinhos feitos à mão em Itapema, com entrega em Itapema e Porto Belo.</p></div>
   <div><h4>Doces</h4><ul><li><a href="#cardapio">Fatias de brownie</a></li><li><a href="#cardapio">Brownies de pote</a></li><li><a href="#cardapio">Brigadeiros</a></li><li><a href="#cardapio">Pavê no pote</a></li><li><a href="#caixa">Combo Monstrinho</a></li></ul></div>
   <div><h4>Ajuda</h4><ul><li><a href="#duvidas">Como pedir</a></li><li><a href="#duvidas">Entregas</a></li><li><a href="#duvidas">Conservação</a></li></ul></div>
-  <div><h4>Contato</h4><ul><li><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp <span id="waText"></span></a></li><li><a href="https://instagram.com/mandragoradoces" target="_blank" rel="noopener">Instagram</a></li><li>Delivery: seg a sex, 9h às 19h</li><li>Sábado, 9h às 12h</li></ul></div>
+  <div><h4>Contato</h4><ul><li><a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp <span id="waText"></span></a></li><li><a href="https://instagram.com/mandragoradoces" target="_blank" rel="noopener">Instagram</a></li><li>Delivery: seg a sáb, 12h às 19h</li></ul></div>
  </div>
 </footer>
 <div class="legal">© 2026 Mandrágora Doces</div>
@@ -746,6 +770,8 @@ $('storyArt').innerHTML = `<svg viewBox="0 0 400 330" style="inset:0;width:100%;
  <use href="#spk" transform="translate(200 60) scale(1.4)" fill="${C.pink}"/><use href="#spk" transform="translate(350 90) scale(.9)" fill="${C.pink}"/><use href="#spk" transform="translate(40 280) scale(.8)" fill="${C.pink}"/></svg>`;
 $('waText').textContent = WHATS.replace(/^55(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3').replace(/\((\d{2})\) (\d{4})-/,'($1) 9$2-');
 $('footWa').href = `https://wa.me/${WHATS}`;
+$('encWa').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Mandrágora! Quero fazer uma encomenda 🎂\n\nPara quando: \nQuantidade de pessoas: \nO que eu gostaria: ')}`;
+$('encWa').addEventListener('click', () => px('track','Contact',{content_name:'encomenda'}));
 $('waFloat').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Mandrágora! Vim pelo site 🍫')}`;
 $('waFloat').addEventListener('click', () => px('track','Contact'));
 
@@ -895,7 +921,7 @@ function drawBairros(){ const sel = $('fBairro'), v = sel.value;
  $('cidSeg').innerHTML = Object.keys(ENT.cidades||{}).map(c => `<label><input type="radio" name="cidade" value="${c}"${c===CID?' checked':''}><span>${c}</span></label>`).join('');
  $('fCep').value = (CIDADE().cep||'').replace(/(\d{5})(\d{3})/,'$1-$2'); }
 document.addEventListener('change', e => { if (e.target.name === 'cidade') { CID = e.target.value; $('fBairro').value = ''; drawBairros(); summary(); } });
-let HOR = {1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,12]};
+let HOR = {1:[12,19],2:[12,19],3:[12,19],4:[12,19],5:[12,19],6:[12,19]};
 let RETIRADA = 'Rua 406B, 665 · Morretes · Itapema/SC';
 let PAY = false, maxDays = 30;
 let TODAY = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
@@ -1121,7 +1147,7 @@ const drawCal = () => {
   cells += `<button type="button" class="cd${iso===sel?' sel':''}${iso===TODAY?' today':''}" data-day="${iso}" ${ok?'':'disabled'} aria-label="${fmtDay(iso)}${ok?'':' (indisponível)'}">${d}</button>`;
  }
  $('cal').innerHTML = `<div class="ch"><button type="button" class="cn" data-cm="-1" aria-label="Mês anterior" ${calMonth <= TODAY.slice(0,7) ? 'disabled' : ''}>‹</button><b>${MESES[m-1]} ${y}</b><button type="button" class="cn" data-cm="1" aria-label="Próximo mês" ${calMonth >= max.slice(0,7) ? 'disabled' : ''}>›</button></div>
-  <div class="cw">${['D','S','T','Q','Q','S','S'].map(x => `<span>${x}</span>`).join('')}</div><div class="cg">${cells}</div><p class="cl">Domingo sem delivery · sábado até 12h</p>`;
+  <div class="cw">${['D','S','T','Q','Q','S','S'].map(x => `<span>${x}</span>`).join('')}</div><div class="cg">${cells}</div><p class="cl">Delivery de segunda a sábado, 12h às 19h</p>`;
 };
 const calOpen = v => {
  if (v) { calMonth = ($('fDate').value || TODAY).slice(0,7); drawCal(); }
