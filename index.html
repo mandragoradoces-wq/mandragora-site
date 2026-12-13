@@ -409,11 +409,27 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
  .card .row{flex-direction:column;align-items:flex-start;gap:0}.card .nudge{text-align:left;font-size:11px}
 }
 .card .addc{margin-top:6px;min-height:42px;font-size:14px}
-/* Carol no hero */
-.carol{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 16px 10px 10px;margin-top:22px;max-width:460px;box-shadow:0 12px 28px #54251F10}
-.carol img{width:78px;height:96px;object-fit:cover;border-radius:16px;border:3px solid var(--pink);flex:none;transform:rotate(-3deg)}
-.carol b{display:block;font:700 18px Fredoka,sans-serif;color:var(--choc)}.carol span{display:block;font-size:13px;color:var(--soft);line-height:1.45;margin-top:2px}
-@media(max-width:760px){.carol{margin:2px 0 14px;padding:8px 12px 8px 8px;gap:10px}.carol img{width:58px;height:70px;border-width:2px}.carol b{font-size:16px}.carol span{font-size:12px}}
+/* Banner da Carol no hero */
+.hero .wrap{display:block}
+.hb{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.hb .copy{order:-1}
+.hb-photo{position:relative;margin:0;border-radius:36px;overflow:hidden;aspect-ratio:4/5;max-height:640px;box-shadow:0 30px 60px -24px #54251F55;background:#F3E6DA}
+.hb-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block}
+.hb-photo::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(transparent,#2b120ecc);pointer-events:none}
+.hb-photo .htags{position:absolute;top:16px;left:16px;right:16px;margin:0;z-index:1}
+.hb-photo .htags .loc{background:#fffffff0}
+.hb-badge{position:absolute;left:18px;right:18px;bottom:18px;z-index:1;color:#fff}
+.hb-badge b{display:block;font:700 clamp(20px,2.2vw,26px) Fredoka,sans-serif}
+.hb-badge span{display:block;font-size:14px;opacity:.92;margin-top:2px}
+.hero .hprods{max-width:none}
+@media(max-width:760px){
+ .hb{grid-template-columns:1fr;gap:18px;margin-bottom:18px}
+ .hb .copy{order:0}
+ .hb-photo{aspect-ratio:4/4.3;border-radius:28px;margin:0 -4px}
+ .hb-photo img{object-position:60% 25%}
+ .hb-badge{left:14px;right:14px;bottom:14px}.hb-badge span{font-size:12.5px}
+ .hb-photo .htags{top:12px;left:12px}
+}
 /* Encomendas */
 .enc-wrap{padding:0 max(5vw,16px) clamp(32px,5vw,56px)}
 .enc{display:flex;align-items:center;gap:18px;background:var(--choc);color:#FFE5AF;border-radius:24px;padding:18px 22px;box-shadow:0 16px 34px -14px #54251F99}
@@ -517,15 +533,17 @@ body:has(#shell.open) .wa-float,body:has(.result:not([hidden])) .wa-float{opacit
 <main id="topo">
 <section class="band hero">
  <div class="wrap">
-  <div class="copy" id="leve">
-   <div class="htags"><span class="xmas-tag">🎄 Promoção de Natal</span><p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itapema e Porto Belo</p></div>
-   <h1>Presenteie-se junto com quem você mais ama com descontos de <em>até 15% OFF</em></h1>
-   <p>Brownies, sobremesas no pote e docinhos feitos à mão. Neste Natal, <b>leve 2 doces e ganhe 10% OFF</b>, ou <b>leve 3 ou mais e ganhe 15% OFF</b> em tudo, até no combo.</p>
-   <div class="tiers" id="tiers"></div>
-   <div class="cta"><a class="btn pink arrow" href="#pedir">Escolher meus doces</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
-   <div class="carol" id="carol">
-    <img src="img/carol.webp" alt="Carol, confeiteira e fundadora da Mandrágora" width="320" height="400" onerror="this.closest('.carol').remove()">
-    <div><b>Feito pela Carol 💗</b><span>Confeiteira e fundadora da Mandrágora. Cada doce sai da cozinha dela, feito e desenhado à mão.</span></div>
+  <div class="hb">
+   <figure class="hb-photo">
+    <picture><source media="(max-width:760px)" srcset="img/carol-m.webp"><img src="img/carol.webp" alt="Carol, confeiteira e fundadora da Mandrágora, na cozinha com o avental da marca" width="960" height="1200" fetchpriority="high"></picture>
+    <div class="htags"><span class="xmas-tag">🎄 Promoção de Natal</span><p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Itapema e Porto Belo</p></div>
+    <figcaption class="hb-badge"><b>Feito pela Carol 💗</b><span>Confeiteira e fundadora · cada doce é feito e desenhado à mão por ela</span></figcaption>
+   </figure>
+   <div class="copy" id="leve">
+    <h1>Presenteie-se junto com quem você mais ama com descontos de <em>até 15% OFF</em></h1>
+    <p>Brownies, sobremesas no pote e docinhos feitos à mão. Neste Natal, <b>leve 2 doces e ganhe 10% OFF</b>, ou <b>leve 3 ou mais e ganhe 15% OFF</b> em tudo, até no combo.</p>
+    <div class="tiers" id="tiers"></div>
+    <div class="cta"><a class="btn pink arrow" href="#pedir">Escolher meus doces</a><a class="btn ghost arrow" href="#caixa">Monte seu combo</a></div>
    </div>
   </div>
   <div class="hprods" id="pedir"><div class="prods" id="prods"></div></div>
