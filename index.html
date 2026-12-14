@@ -430,6 +430,12 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
  .hb-badge{left:14px;right:14px;bottom:14px}.hb-badge span{font-size:12.5px}
  .hb-photo .htags{top:12px;left:12px}
 }
+/* esgotados */
+.esgb{display:inline-block;background:#F3E6DA;color:var(--soft);font:800 13px Nunito,sans-serif;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.pcard.off .img img,.card.off .pic img{filter:grayscale(.55) brightness(.97)}
+.esgr{position:absolute;top:10px;left:10px;background:var(--choc);color:#FFE5AF;font:800 11px Nunito,sans-serif;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+.card .pic{position:relative}
+.encc{background:#25D366;color:#fff;gap:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.encc:hover{background:#1fbd5a}.encc svg{width:18px;height:18px}
 /* Encomendas */
 .enc-wrap{padding:0 max(5vw,16px) clamp(32px,5vw,56px)}
 .enc{display:flex;align-items:center;gap:18px;background:var(--choc);color:#FFE5AF;border-radius:24px;padding:18px 22px;box-shadow:0 16px 34px -14px #54251F99}
@@ -794,6 +800,8 @@ $('waFloat').href = `https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Man
 $('waFloat').addEventListener('click', () => px('track','Contact'));
 
 // featured + menu
+let ESG = {f4:{min:5,unidade:'fatias'}, g1:{min:5,unidade:'caixas'}, g2:{min:5,unidade:'caixas'}, g3:{min:5,unidade:'caixas'}}; // esgotados: só sob encomenda (o servidor manda a lista oficial)
+const esg = id => ESG[id];
 let SHK = {ids:['m1','m2'], par:34.9}; // M-Shake: 2 por R$ 34,90, fora do "leve mais"
 let LM = {faixas:[{min:2,pct:10},{min:3,pct:15}]}; // leve mais, pague menos (o servidor manda o valor oficial)
 const pctDe = u => (LM.faixas||[]).reduce((p,f) => u >= f.min && f.pct > p ? f.pct : p, 0);
@@ -807,23 +815,24 @@ const GRUPOS = [
  {id:'brig', nome:'Caixa de brigadeiros', curto:'Brigadeiros', itens:['g1','g2','g3']},
  {id:'pave', nome:'Pavêhomora', curto:'Pavê', itens:['s1'], tag:'Novidade'},
 ];
-const selG = Object.fromEntries(GRUPOS.map(g => [g.id, g.itens[0]]));
+const selG = Object.fromEntries(GRUPOS.map(g => [g.id, g.itens.find(id => !esg(id)) || g.itens[0]]));
 const grupoDe = id => GRUPOS.find(g => g.itens.includes(id));
 let accOpen = '';
 const acordeao = g => { if (g.itens.length < 2) return ''; const p = find(selG[g.id]), aberto = accOpen === g.id;
  return `<div class="acc${aberto ? ' open' : ''}"><button type="button" class="acc-h" data-acc="${g.id}" aria-expanded="${aberto}"><span>Sabor: <b>${p.name}</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
- <div class="acc-l">${g.itens.map(id => { const q = find(id); return `<button type="button" data-sabor="${g.id}:${id}" aria-pressed="${q.id===p.id}"><span>${q.name}<small>${q.sub}</small></span><em>${brl(q.price)}</em></button>`; }).join('')}</div></div>`; };
+ <div class="acc-l">${g.itens.map(id => { const q = find(id); return `<button type="button" data-sabor="${g.id}:${id}" aria-pressed="${q.id===p.id}"><span>${q.name}<small>${q.sub}</small></span><em>${esg(q.id) ? 'Esgotado' : brl(q.price)}</em></button>`; }).join('')}</div></div>`; };
 const sabores = g => acordeao(g) + (g.itens.length > 1 ? `<div class="sab" role="group" aria-label="Sabor">${g.itens.map(id => { const p = find(id); return `<button type="button" class="sb" data-sabor="${g.id}:${id}" aria-pressed="${selG[g.id]===id}">${p.name}</button>`; }).join('')}</div>` : '');
-const nudge = p => SHK.ids.includes(p.id) ? `<small class="nudge">2 por <b>R$ 34,90</b></small>` : maxPct() ? `<small class="nudge">Levando 3+: <b>${brl(cd(p.price, maxPct()))}</b> cada</small>` : '';
-const btnAdd = p => `<button class="btn pink addc" data-add="${p.id}" aria-label="Adicionar ${p.name} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Adicionar ao carrinho</button>`;
+const nudge = p => esg(p.id) ? `<small class="nudge">Sob encomenda · mín. <b>${esg(p.id).min} ${esg(p.id).unidade}</b></small>` : SHK.ids.includes(p.id) ? `<small class="nudge">2 por <b>R$ 34,90</b></small>` : maxPct() ? `<small class="nudge">Levando 3+: <b>${brl(cd(p.price, maxPct()))}</b> cada</small>` : '';
+const encLink = p => `https://wa.me/${WHATS}?text=${encodeURIComponent(`Olá, Mandrágora! Quero encomendar ${p.name} (${p.sub}). Pedido mínimo: ${esg(p.id).min} ${esg(p.id).unidade}.\n\nQuantidade: \nPara quando: `)}`;
+const btnAdd = p => esg(p.id) ? `<a class="btn addc encc" href="${encLink(p)}" target="_blank" rel="noopener" data-enc="${p.id}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.25.69-1.44 1.33-2.01 1.41-.51.08-1.16.11-1.87-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.93-4.29-5.08-4.49-.14-.2-1.21-1.62-1.21-3.08 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37h.57c.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.28 1.66 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.71-.17 1.41z"/></svg>Encomendar · mín. ${esg(p.id).min} ${esg(p.id).unidade}</a>` : `<button class="btn pink addc" data-add="${p.id}" aria-label="Adicionar ${p.name} ao carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Adicionar ao carrinho</button>`;
 function drawProds(){
- $('prods').innerHTML = GRUPOS.map(g => { const p = find(selG[g.id]); return `<article class="pcard" data-g="${g.id}">
+ $('prods').innerHTML = GRUPOS.map(g => { const p = find(selG[g.id]); return `<article class="pcard${esg(p.id)?' off':''}" data-g="${g.id}">
   <div class="img">${pic(p, true)}${g.tag ? `<span class="tag">${g.tag}</span>` : ''}</div>
   <div class="pb"><h3>${g.nome}</h3>
    ${g.itens.length > 1 ? `<p class="cnt">${g.itens.length} sabores · escolha o seu</p>` : `<p class="cnt">${p.sub}</p>`}
    ${sabores(g)}
    <p class="d">${g.itens.length > 1 ? `<b>${p.sub}.</b> ` : ''}${p.d}</p>
-   <div class="row"><span class="price">${brl(p.price)}</span>${nudge(p)}</div>
+   <div class="row"><span class="price">${esg(p.id) ? '<span class="esgb">Esgotado</span>' : brl(p.price)}</span>${nudge(p)}</div>
    </div><div class="pf">${btnAdd(p)}</div></article>`; }).join('');
  }
 function drawTiers(){
@@ -840,8 +849,8 @@ const cats = ['Todos', ...CATS];
 let cat = 'Todos';
 function drawMenu(){
  $('cats').innerHTML = cats.map(c => `<button class="chip" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
- $('grid').innerHTML = P.filter(p => cat==='Todos' || p.cat===cat).map(p => `<article class="card"><div class="pic">${pic(p)}</div><h3>${p.name}</h3><p class="sub">${p.sub}</p><p class="d">${p.d}</p>
-  <div class="row"><span class="price">${brl(p.price)}</span>${nudge(p)}</div>${btnAdd(p)}</article>`).join('');
+ $('grid').innerHTML = P.filter(p => cat==='Todos' || p.cat===cat).map(p => `<article class="card${esg(p.id)?' off':''}"><div class="pic">${pic(p)}${esg(p.id)?'<span class="esgr">Esgotado</span>':''}</div><h3>${p.name}</h3><p class="sub">${p.sub}</p><p class="d">${p.d}</p>
+  <div class="row"><span class="price">${esg(p.id) ? '<span class="esgb">Esgotado</span>' : brl(p.price)}</span>${nudge(p)}</div>${btnAdd(p)}</article>`).join('');
 }
 drawMenu();
 
@@ -866,14 +875,14 @@ const drawArt = (anim) => {
 };
 const drawFlav = () => {
  $('sizes').innerHTML = COMBO.tamanhos.map(n => `<button class="opt" data-size="${n}" aria-pressed="${n===size}"><b>${n} fatias</b><span>mistura à vontade</span></button>`).join('');
- $('flav').innerHTML = COMBO.sabores.map(id => { const p = find(id); return `<div class="fl" id="fl-${p.id}"><img src="img/${p.img}-q.webp" alt=""><b>${p.name}<small>${p.sub} · ${offCombo(size) ? `<s>${brl(p.price)}</s> ${brl(cd(p.price, offCombo(size)))}` : brl(p.price)}</small></b>
+ $('flav').innerHTML = COMBO.sabores.filter(id => !esg(id)).map(id => { const p = find(id); return `<div class="fl" id="fl-${p.id}"><img src="img/${p.img}-q.webp" alt=""><b>${p.name}<small>${p.sub} · ${offCombo(size) ? `<s>${brl(p.price)}</s> ${brl(cd(p.price, offCombo(size)))}` : brl(p.price)}</small></b>
   <div class="qty"><div><button data-bdec="${p.id}" aria-label="Menos ${p.name}">−</button><output>0</output><button data-binc="${p.id}" aria-label="Mais ${p.name}">+</button></div></div></div>`; }).join('');
  updBox();
 };
 const updBox = (changed) => {
  const left = size - filled();
  $('left').textContent = left ? `faltam ${left}` : 'combo completo';
- COMBO.sabores.forEach(id => { const row = $('fl-'+id), o = row.querySelector('output'), n = cnt(id);
+ COMBO.sabores.filter(id => !esg(id)).forEach(id => { const row = $('fl-'+id), o = row.querySelector('output'), n = cnt(id);
   row.classList.toggle('on', n>0); o.textContent = n; row.querySelector('[data-binc]').disabled = !left;
   if (id === changed) replay(o,'bump'); });
  $('addBox').disabled = !!left;
@@ -913,6 +922,13 @@ function pixelInit(id){
 const pxItens = () => Object.values(cart).map(l => ({id: l.pid || 'combo' + (l.combo ? l.combo.n : ''), quantity: l.qty, item_price: precoLinha(l)}));
 const pxValor = () => Math.round(sumD() * 100) / 100;
 pixelInit('1503341474981076'); // Pixel da Mandrágora (o do Cloudflare, se existir, é ignorado depois que este carrega)
+function limpaEsgotados(){
+ const fora = [];
+ Object.entries(cart).forEach(([k,l]) => { if ((l.pid && esg(l.pid)) || (l.combo && l.combo.sabores.some(esg))) { fora.push(l.name); delete cart[k]; } });
+ if (fora.length) { try { localStorage.setItem('mdg-cart3', JSON.stringify(cart)); } catch(e) {} setTimeout(() => toast(`Tiramos da sacola o que esgotou: ${fora.join(', ')}`), 600); }
+ return fora.length;
+}
+limpaEsgotados();
 const save = () => { try { localStorage.setItem('mdg-cart3', JSON.stringify(cart)); } catch(e) {} };
 const sum = () => Object.values(cart).reduce((s,l) => s + l.price*l.qty, 0);
 // Leve mais, pague menos (valores oficiais vêm do servidor em c.leveMais)
@@ -1033,7 +1049,7 @@ function drawPromo(){
   const falta = prox.min - u;
   const depois = Object.values(cart).reduce((a,l) => a + cd(l.price, prox.pct)*l.qty, 0) + cd(precoPrev, prox.pct) * falta;
   const ecoPrev = Math.round((sum() + precoPrev*falta - depois) * 100) / 100;
-  const sug = ['f3','p3','s1','g1','f4','p2','f2','g2'].filter(id => !cart[id]).slice(0,4).map(find).filter(Boolean);
+  const sug = ['f3','p3','s1','f2','p2','f1','p1','m1'].filter(id => !cart[id] && !esg(id)).slice(0,4).map(find).filter(Boolean);
   corpo = `<span class="seal">-${prox.pct}%</span><div>`
    + (pct ? `<h4>✨ ${pct}% OFF ativado! Leve mais ${falta} e ganhe <b>${prox.pct}% OFF</b></h4><p>Você já economiza <strong>${brl(economia())}</strong>. Com mais ${falta===1?'um':falta}, a economia sobe pra <strong>${brl(ecoPrev)}</strong>.</p>`
          : `<h4>Leve mais ${falta} e ganhe <b>${prox.pct}% OFF</b></h4><p>O desconto vale pra <strong>todos os doces</strong> da sacola. Com mais ${falta===1?'um':falta}, você economiza <strong>${brl(ecoPrev)}</strong>.</p>`)
@@ -1132,6 +1148,7 @@ document.addEventListener('click', e => {
  const row = e.target.closest('.fl'); if (row && !e.target.closest('button')) { boxAdd(row.id.slice(3)); return; }
  const t = e.target.closest('button'); if (!t) return;
  const ds = t.dataset;
+ if (ds.enc) { px('track','Contact',{content_name:'encomenda '+ds.enc}); return; }
  if (ds.cat) { cat = ds.cat; drawMenu(); return; }
  if (ds.acc) { accOpen = accOpen === ds.acc ? '' : ds.acc; drawProds(); return; }
  if (ds.sabor) { const [g,id] = ds.sabor.split(':'); selG[g] = id; accOpen = ''; drawProds(); return; }
@@ -1248,7 +1265,8 @@ fetch(API + 'config', {cache:'no-store'}).then(r => r.ok ? r.json() : null).then
  $('secureTxt').textContent = c.provedor === 'infinitepay' ? 'Pagamento seguro pela InfinitePay · Pix ou cartão em até 12x' : 'Pagamento seguro pelo Mercado Pago · Pix ou cartão';
  if (c.provedor === 'mercadopago') { const sc = document.createElement('script'); sc.src = 'https://www.mercadopago.com/v2/security.js'; sc.setAttribute('view','checkout'); sc.async = true; document.body.appendChild(sc); } maxDays = c.diasMaxAgendamento || maxDays;
  if (c.entrega) { ENT = c.entrega; drawBairros(); } if (c.horarios) HOR = c.horarios; if (typeof c.retirada === 'string') RETIRADA = c.retirada;
- if (c.combo) COMBO = c.combo; if (c.leveMais) LM = c.leveMais; if (c.shake) SHK = c.shake;
+ if (c.combo) COMBO = c.combo; if (c.esgotados) { ESG = c.esgotados; selG && GRUPOS.forEach(g => { if (esg(selG[g.id])) selG[g.id] = g.itens.find(id => !esg(id)) || g.itens[0]; }); if (limpaEsgotados()) render(); drawFlav(); }
+ if (c.leveMais) LM = c.leveMais; if (c.shake) SHK = c.shake;
  Object.entries(c.produtos || {}).forEach(([id,v]) => { const p = find(id); if (p) p.price = v.preco; });
  Object.values(cart).forEach(l => { if (l.pid) l.price = find(l.pid).price; if (l.combo) l.price = comboPrice(l.combo.sabores); });
  drawProds(); drawTiers(); drawMenu();

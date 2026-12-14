@@ -1,6 +1,6 @@
 // POST /api/checkout  ·  recebe a sacola, recalcula tudo com os preços oficiais
 // e cria o pagamento no Mercado Pago (Checkout Pro via API de Orders). Devolve o link de pagamento.
-import { SHAKE, pctLeveMais, comDesconto, PRODUTOS, COMBO, ENTREGA, LOJA, hoje, dataValida, precoCombo, freteDe } from '../../lib/loja.js';
+import { ESGOTADOS, SHAKE, pctLeveMais, comDesconto, PRODUTOS, COMBO, ENTREGA, LOJA, hoje, dataValida, precoCombo, freteDe } from '../../lib/loja.js';
 import { criarLinkInfinitePay } from '../../lib/infinitepay.js';
 
 const erro = (msg, status = 400) => Response.json({ error: msg }, { status });
@@ -56,6 +56,7 @@ export async function onRequestPost({ request, env }) {
     const p = PRODUTOS[it.id];
     const qtd = inteiro(it.qtd, 1, 50);
     if (!p || !qtd) return erro('Algum item da sacola não existe mais. Atualize a página.');
+    if (ESGOTADOS[it.id]) return erro(`${p.nome} está esgotado no momento. Tire da sacola ou peça sob encomenda pelo WhatsApp.`);
     if (SHAKE.ids.includes(it.id)) { shakes.push({ p, qtd }); continue; }
     items.push({ id: it.id, title: `${p.nome} · ${p.tipo}`, description: p.tipo, img: p.img, quantity: qtd, unit_price: p.preco });
     linhas.push(`${qtd}x ${p.nome} (${p.tipo})`);
@@ -65,6 +66,7 @@ export async function onRequestPost({ request, env }) {
     const n = inteiro(cx.n, 1, 99);
     const sabores = Array.isArray(cx.sabores) ? cx.sabores : [];
     const qtd = inteiro(cx.qtd ?? 1, 1, 20);
+    if (sabores.some(s => ESGOTADOS[s])) return erro('Um sabor do seu combo esgotou. Monte o combo de novo com os sabores disponíveis.');
     if (!COMBO.tamanhos.includes(n) || !qtd || sabores.length !== n || !sabores.every(s => COMBO.sabores.includes(s)))
       return erro('O Combo Monstrinho está incompleto. Monte de novo, por favor.');
     const conta = {};
